@@ -292,6 +292,38 @@
     "relationship": []
   },
   {
+    "id": "@dsh-plugin/dsh-llm-enhancement",
+    "name": {
+      "zh": "模型增强",
+      "zh-CN": "模型增强",
+      "en": "LLM enhancements",
+      "en-US": "LLM enhancements"
+    },
+    "description": [
+      {
+        "language": "en-US",
+        "content": "Adds GPT-6.2 Responses instruction-history compatibility, provider reasoning defaults, and per-model native tool routing controls."
+      },
+      {
+        "language": "zh-CN",
+        "content": "提供 GPT-6.2 Responses 主会话指令历史兼容、提供方默认推理强度和模型卡片原生工具路由开关。"
+      }
+    ],
+    "support_versions": "[0.2.2-rc.2,0.3.0)",
+    "urls": {
+      "homepage": "https://github.com/dsh-plugins/dsh-llm-enhancement",
+      "repository": "https://github.com/dsh-plugins/dsh-llm-enhancement",
+      "issues": "https://github.com/dsh-plugins/dsh-llm-enhancement/issues"
+    },
+    "relationship": [
+      {
+        "type": "dependency",
+        "id": "@dsh-plugin/dsh-loader",
+        "versions": "^2.0.0-dev.45136353623"
+      }
+    ]
+  },
+  {
     "id": "@dsh-plugin/dsh-loader",
     "name": {
       "zh": "插件加载器",

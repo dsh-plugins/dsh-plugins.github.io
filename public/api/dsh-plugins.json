@@ -400,6 +400,46 @@
       ]
     },
     {
+      "name": "@dsh-plugin/dsh-llm-enhancement",
+      "title": {
+        "en": "LLM enhancements",
+        "zh": "模型增强"
+      },
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-llm-enhancement@0.1.0-dev.46272183520/icon.svg",
+      "description": {
+        "en-us": "Adds GPT-6.2 Responses instruction-history compatibility, provider reasoning defaults, and per-model native tool routing controls.",
+        "zh-cn": "提供 GPT-6.2 Responses 主会话指令历史兼容、提供方默认推理强度和模型卡片原生工具路由开关。",
+        "en": "Adds GPT-6.2 Responses instruction-history compatibility, provider reasoning defaults, and per-model native tool routing controls.",
+        "zh": "提供 GPT-6.2 Responses 主会话指令历史兼容、提供方默认推理强度和模型卡片原生工具路由开关。"
+      },
+      "homepage": "https://github.com/dsh-plugins/dsh-llm-enhancement",
+      "repository": {
+        "url": "https://github.com/dsh-plugins/dsh-llm-enhancement"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1795943325,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.2 <0.3.0"
+          }
+        },
+        {
+          "version": "0.1.0-dev.46272183520",
+          "publishTimestamp": 1795962220,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.2 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
       "name": "@dsh-plugin/dsh-loader",
       "title": {
         "en": "Plugin loader",
