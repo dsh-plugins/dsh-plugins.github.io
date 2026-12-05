@@ -40,7 +40,7 @@
 - 修复 Web 客户端在弱网断线后可能一直停在重连状态的问题 @turtle2099, @imccyu
 - 改善 LiveShare 读者打开分享的速度 @mektpoy
 - 修复展开插件安装详情后“立即启用”按钮被挤出可视区域的问题 @turtle2099
-- 修复 iPhone Safari 的侧栏终端中，部分中文输入法提交的空格和标点未送达终端的问题 @turtle2099, @LegGasai, @mektpoy
+- 修复移动端侧栏终端中，部分中文输入法提交的空格和标点未送达终端的问题 @turtle2099, @LegGasai, @mektpoy
 - 修复 PTC 程序中的未处理异步异常导致进程退出、保留变量丢失的问题 @kermanx
 - 恢复或派生会话，以及 PTC 持久程序环境失效时，系统会先重建变量和对象句柄再继续执行 @kermanx
 - 修复导入的对话续聊后，轨迹页和时间条把续聊轮次排在早先轮次之前的问题 @LegGasai
@@ -48,7 +48,7 @@
 - 修复 macOS 桌面版的工作区窗口未激活时，第一次点击只激活窗口、不执行操作的问题 @turtle2099, @Saafo
 - 修复工具调用的取消原因不含消息文本时，错误显示为 `[object Object]` 的问题；现在会明确报告 `tool call aborted` @turtle2099
 - 改进 Forge 变更视图在窄侧栏及桌面端下的布局与评审体验，同时优化变更请求的状态查看与创建确认，并支持按原提交查看过期讨论 @LegGasai
-- 修复 pi-ai 路由可能将网关转发的上游错误误判为不可重试的问题；失败分类现在依据实际 HTTP 响应，限流时也会遵循服务端给出的等待时间 @LegGasai
+- 修复 pi-ai 路由可能将网关转发的上游错误误判为不可重试的问题 @LegGasai
 - 修复本地子智能体因模型请求失败或被用户停止而结束时，父智能体收不到具体原因的问题。结算通知现在会包含错误码、HTTP 状态或用户停止说明 @turtle2099
 - 改进自定义 MCP 服务器界面：删除与添加入口更醒目，连接测试结果显示完整内容 @grllll
 - 在持久 PTC 程序在会话工作区变化后轻松重建环境，不再沿用旧目录权限 @kermanx
@@ -65,12 +65,12 @@
 - 拆分 dsh-session 模块相关实现至 SessionStore / SessionData，并弃用 Session.create 等接口，自定义配置与扩展需按升级指南适配 @imccyu
 - 调整 React 模块加载方式，支持开发者替换注入实现 @imccyu
 - 调整构建模式同时支持 TypeScript 6 / TypeScript 7 / tsrs 实现可切换，当前仍保持 TypeScript 6 @imccyu
-- 调整模型提供方适配：主适配器和 OAR 运行时统一升级至 pi-ai 1.8.0。Gemini 支持 `xhigh` 推理等级，模型目录与部分请求默认值随上游更新 @LegGasai
+- 调整模型提供方适配 pi-ai 升级至 1.8.0：Gemini 支持 `xhigh` 推理等级，模型目录与部分请求默认值随上游更新 @LegGasai
 - 桌面版新增远程配置的获取与持久缓存，启动时读取已有快照并在后台刷新 @winewill
-- 会话日志不再随模型请求发往未经明确允许的第三方网关；默认仅允许发往 DeepSeek 域名 @tianyicui
+- 会话日志不再随模型请求发往未经明确允许的第三方网关 @tianyicui
 - 调整会话日志上报格式和属性，默认每批事件合并为一条记录 @kurisu-2002
 - 调整 Cordis 服务访问错误的生成方式，建议操作错误栈的插件按升级指南适配 @turtle2099, @shigma
-- 调整 Cordis 事件分发：`ctx.emit()` 现在会执行全部监听器，再把同步错误聚合为 `AggregateError` 抛出，异步拒绝则记入各自监听器的日志。已被移除的监听器不再参与分发，相关插件需按升级指南检查错误处理 @shigma
+- 调整 Cordis 事件分发：`ctx.emit()` 现在会执行全部监听器，再把同步错误聚合为 `AggregateError` 抛出，异步拒绝则记入各自监听器的日志。相关插件需按升级指南检查错误处理 @shigma
 - 调整 HMR 机制：仅从已求值的模块读取插件 @shigma
 - 添加 `dsh-upgrade-plugin` 技能，引导修复升级后因兼容性要求无法加载的已安装插件 @turtle1999
 - 侧边会话（实验性）调整支持从主会话当前进度派生、从会话面板重新打开并查看自身内容，不再嵌套 @liukx0205, @turtle2099, @Dudu-0223, @Magolor, @Yifffan
@@ -79,9 +79,9 @@
 - Computer Use 改进窗口在多桌面、最小化、受遮挡情况的处理行为，更新应用授权协议 @huoyaoyuan, @Tuyixiang, @sjw1231, @CreatixChu, @Dudu-0223, @yudshj
 - Computer Use 在对话历史中显示可读的操作名称和图标，成功的截图可直接展开查看 @Tuyixiang
 - 调整模型目录与默认模型初始化接口 @Dudu-0223
-- 调整工具定义接口：新增可选的 `environment` 声明，用于说明工具与执行机器的关系 @turtle2099, @imccyu
+- 调整工具定义接口：新增可选的 `environment` 声明，用于说明工具与执行机器的关系 @turtle2099
 - 添加对话用户操作扩展槽，插件可在开启轮次的用户消息下添加操作 @liukx0205
-- 调整目录选择器：新增可复用的 `directory.browser` 等 Slot Factory，自定义组合需按升级指南适配 @imccyu
+- 调整目录选择器：新增可复用的 `directory.browser` 等插槽实现，自定义组合需按升级指南适配 @imccyu
 - 迁移消息反馈逻辑实现至会话投影维护 @imccyu
 - 桌面版更新设置新增正式版、开发版、每日构建版渠道 @winewill
 
