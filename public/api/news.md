@@ -13,7 +13,6 @@
 
 #### 新增功能
 
-- 新增 Environment 插件（实验性），可通过 SSH 让工具（文件读写、搜索、Shell 与程序化调用）在远端主机上遵循沙箱策略运行 @turtle2099, @turtle1999
 - 新增会话续跑插件（实验性），可在重启后自动或显式确认被中断需要继续的会话 @turtle2099, @CreatixChu, @LegGasai, @imccyu, @tianyicui, @turtle1999
 
 #### 体验优化
@@ -84,6 +83,7 @@
 - 调整目录选择器：新增可复用的 `directory.browser` 等插槽实现，自定义组合需按升级指南适配 @imccyu
 - 迁移消息反馈逻辑实现至会话投影维护 @imccyu
 - 桌面版更新设置新增正式版、开发版、每日构建版渠道 @winewill
+- 实现 Environment 插件基础能力，可通过 SSH 让工具（文件读写、搜索、Shell 与程序化调用）在远端主机上遵循沙箱策略运行 @turtle2099, @turtle1999
 
 ## 2026/11/28
 
