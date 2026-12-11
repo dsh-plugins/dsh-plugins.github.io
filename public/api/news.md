@@ -7,6 +7,66 @@
 > 
 > — 古镇天Gugle
 
+## 2026/12/11
+
+### DeepSeek Harness 0.3.0-alpha.1 发布
+
+#### 新增功能
+
+- 支持导入已登录的 DeepSeek 账号的 DeepSeek 会话，并提供 "聊天模式" 对话体验，详见 [导入 DeepSeek 对话指南](https://deepseek-harness.github.io/deepseek-harness/guide/deepseek-chat-import) @LegGasai
+- 支持在设置的远程连接中查看和管理已登录设备与在线状态 @EricMoin
+
+#### 体验优化
+
+- 统一会话面板进信息呈现结构，支持自动折叠、悬停详情与停止操作，同时优化会话岛进行中状态效果 @Tuyixiang
+- 改进代码评审：评论跟随代码行定位，评审列表支持条件筛选，优化移动端布局 @LegGasai, @imccyu, @turtle2099
+- 改进侧栏终端：用户接管 Agent 终端后可点击“交还给 Agent”恢复 Agent 的输入权 @LegGasai
+- 改善首页及插件页面启动速度，会话初始化及流式更新速度，工作区文件搜索速度 @turtle2099, @yudshj
+- 优化列出子智能体的速度，避免重复读取会话日志 @Dudu-0223
+- 支持将会话从侧栏拖到输入框，在当前光标处插入该会话的引用 @turtle2099
+
+#### 问题修复
+
+- 修复回复中的多列表格超出正文宽度的问题：优先在正文内换行，仍放不下时在表格内横向滚动 @turtle2099
+- 修复在多协议内置模型提供商中手动添加目录外模型时的报错，改为说明原因并引导使用自定义模型 API @LegGasai
+- 修复回复持续输出时访问模式菜单向上偏移甚至移出窗口的问题 @turtle2099
+- 修复在工作树中合并或变基基准分支后，本地变更把基准分支的提交算作自身改动的问题 @LegGasai
+- 修复飞书机器人长连接进入半开状态后无法自动检测并重连的问题；QQ 机器人心跳未确认时也会立即重连 @std-microblock
+- 修复设置页无法保存被 home patch 覆盖的配置项的问题，保存时会更新该覆盖，重置后回到当前配置组合继承的值 @turtle2099
+- 修复左侧留白足够时历史跳转条仍隐藏的问题，现在会根据可用空间自动显示或隐藏 @turtle2099
+- 修复 Windows 上损坏的 PDF 或 Office 文档导致渲染卡住的问题 @yudshj
+- 修复会话重新出现在 Host 列表后输入框仍锁定为“会话不可用”、需刷新页面的问题 @turtle2099
+- 调整 grep / glob 在部分路径无法读取时的行为，由丢弃已找到结果调整为返回部分结果并标注搜索不完整 @turtle2099
+- 修复自定义 Anthropic 路由在工具列表变化后因 thinking 签名失效被拒绝的问题 @LegGasai
+- 修复选区跨过行内代码时引用按钮偏离选区中心的问题 @turtle2099
+- 修复设置窗口中的“插件管理”入口会关闭窗口并跳转插件页的问题，现移除该入口，可从左侧栏进入插件页 @turtle2099
+- 修复开启配置热重载时，修改人设或沙箱配置会导致插件重启、SDK 连接握手丢失以及已打开会话不可用的问题 @LegGasai
+- 修正提问卡片提前关闭时已填写的答案丢失、编辑中的排队消息被取走时修改丢失的问题，丢失内容暂存至草稿框 @turtle2099
+- 修复 pi-ai 路由在压缩与工具结果保留时未估算图片 token 的问题 @Dudu-0223
+- 改进连接器页面：未安装的官方连接器可打开详情页查看介绍与功能预览并直接安装 @grllll
+- 修复 Desktop 中放大 Office 文档或拖宽右侧面板后，文档预览会退回简化渲染、显示效果变差的问题 @yudshj
+- 修复 run_code 超时或中断时取消操作未及时传给进行中的工具调用的问题 @kermanx
+
+#### 其他变更
+
+- 移除 `agent-loop` 工厂方法和声明式 `agents` 配置，统一经 `ctx.agents` 创建与恢复 Agent，相关插件需按升级指南适配 @Dudu-0223
+- 拆分 dsh-session-projection 相关运行时状态管理至 SessionData，相关插件需按升级指南适配 @imccyu, @mektpoy
+- 调整（实验性）侧栏对话功能：支持重命名、归档等操作，优化会话面板内容 @liukx0205
+- 调整（实验性） 开发者工具：新增主线程卡顿检测能力，并支持配置参数 @turtle1999
+- 调整（实验性）开发者工具：新增 Slot 声明、注册项、元素布局定位能力 @imccyu
+- 调整（实验性）Computer Use：支持持久化应用单次授权，优化操作行为指南，改进后台输入、窗口活动提醒与应用启动，并修复应用辅助功能树读取失败和旧连接清理后的恢复问题 @CreatixChu, @Tuyixiang, @Dudu-0223, @ZiyaZhang, @huoyaoyuan, @koalazf99, @yudshj
+- Computer Use 支持在桌面端以浮窗形式预览当前回合 Computer Use 最近操作的系统窗口 @yudshj
+- 调整请求标识：使用 DeepSeek 账号发起的请求会携带客户端平台与版本 @turtle2099
+- 调整会话日志与反馈遥测的环境字段一致性：操作系统版本、架构 @kurisu-2002
+- 移除会话日志遥测逐事件上报配置，仅保留按批次上报 @kurisu-2002
+- 支持从 Codex 和 Claude Code 导入 MCP 服务器 @grllll
+- 更新并适配企业微信、钉钉、飞书与腾讯会议连接器固定的 CLI 与技能指南版本 @grllll
+- 添加“文件预览” CodeMirror 实现，开启后代码文件预览支持文件内查找、匹配导航与一键复制 @turtle1999
+- SDK 添加 `sdk-preset` profile，适配与 Web 相同的 Agent 预设，并支持配置热重载 @LegGasai
+- PTC 运行时支持禁用 Node API，仅保留标准 JavaScript 能力与显式绑定的模块，通过 disableNodeApi 显式开启 @kermanx
+- 支持 Linux 桌面版 x64 AppImage 打包与应用内更新 @winewill
+- 升级 pi-ai 适配器至 1.9.0，更新模型目录 @LegGasai
+
 ## 2026/12/05
 
 ### DeepSeek Harness 0.2.3-alpha.4 发布
