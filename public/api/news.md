@@ -7,6 +7,24 @@
 > 
 > — 古镇天Gugle
 
+## 2026/12/14
+
+### DeepSeek Harness 0.3.0-rc.2 发布
+
+#### 新增功能
+
+- 自动电脑操作（Computer Use）功能可在插件页的「内置插件配置」中开启 @CreatixChu, @Tuyixiang, @Dudu-0223, @he-yufeng
+
+#### 问题修复
+
+- 针对经 NPM 发布的 Computer Use 辅助程序进行签名 @yudshj
+- 兼容旧版 profile 中弃用的 `agents` 配置导启动失败的问题 @Dudu-0223
+- 修复会话面板中展开行为可能非预期的问题 @Tuyixiang
+
+#### 其他变更
+
+- 提供 cua-mcp 官方模板，可通过 `dsh --profile cua-mcp` 方式直接启动 @LegGasai
+
 ## 2026/12/12
 
 ### DeepSeek Harness 0.3.0-rc.1 发布
