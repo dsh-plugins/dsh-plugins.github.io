@@ -7,6 +7,25 @@
 > 
 > — 古镇天Gugle
 
+## 2026/12/16
+
+### DeepSeek Harness 0.3.0-rc.3 发布
+
+#### 新增功能
+
+- 默认启用自动电脑操作（CUA）插件，并优化智能体和用户引导提醒 @Tuyixiang, @CreatixChu
+
+#### 体验优化
+
+- 优化自动电脑操作（CUA）投屏预览，并在界面中显示虚拟指针，呈现智能体操作移动轨迹和点击位置 @CreatixChu, @yudshj
+
+#### 问题修复
+
+- 修复聊天模式在启用插件时会额外带入非预期工具的问题 @LegGasai
+- 修复 macOS 上 CUA 窗口截图可能选中虚拟指针或流光提示面板的问题 @yudshj
+- 修复 Windows 上 CUA 在操作失败或取消时完整释放已按下按键和鼠标按钮的问题 @CreatixChu
+- 修复 Windows 上 CUA 将 UWP 临时窗口当作可操作窗口及缩放截图误报尺寸失败的问题 @huoyaoyuan
+
 ## 2026/12/14
 
 ### DeepSeek Harness 0.3.0-rc.2 发布
