@@ -11,7 +11,7 @@
         "en": "Agent plan mode entry",
         "zh": "Agent 计划模式入口"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-agent-plan-entry@1.3.0-dev.43855638306/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-agent-plan-entry@1.3.0-dev.49967636300/icon.svg",
       "description": {
         "en-us": "Adds the enter_plan_mode tool and reminds the agent to plan first for medium or complex tasks, delivering plan-mode guidance at the conversation tail so entering or leaving plan mode never rewrites the cached prompt prefix.",
         "zh-cn": "提供 enter_plan_mode 工具，并在中等或复杂任务上提醒 Agent 先规划；计划模式指引搬到对话尾部，进入或退出计划模式都不再重写已缓存的提示词前缀。",
@@ -24,13 +24,13 @@
       },
       "versions": [
         {
-          "version": "1.3.0-dev.43855638306",
-          "publishTimestamp": 1794827674,
+          "version": "1.3.0-dev.49967636300",
+          "publishTimestamp": 1797478425,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.2 <0.3.0"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -285,7 +285,7 @@
         "en": "Force read skill",
         "zh": "强制阅读 SKILL"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-force-read-skill@0.3.0-dev.43640599338/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-force-read-skill@0.3.0-dev.49975039001/icon.svg",
       "description": {
         "en-us": "Require the model to read an eligible skill before using other tools. Successful reads apply to the current session until context compaction.",
         "zh-cn": "要求模型先读取符合配置的 SKILL，再使用其他工具。已读状态在当前会话内持续至下一次成功的上下文压缩。",
@@ -298,13 +298,13 @@
       },
       "versions": [
         {
-          "version": "0.3.0-dev.43640599338",
-          "publishTimestamp": 1794690433,
+          "version": "0.3.0-dev.49975039001",
+          "publishTimestamp": 1797481612,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.1.5"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -325,7 +325,7 @@
         "en": "Git panel",
         "zh": "Git 面板"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-git-sidebar@0.1.0-dev.45574158484/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-git-sidebar@0.1.0-dev.49967609542/icon.svg",
       "description": {
         "en-us": "Adds a Git panel to the right Sidebar that manages the session worktree's repository: branch and upstream state, staging per file or per group, committing with a diff view, commit history lanes, branch switching, stash, fetch/pull/push, and per-hunk conflict resolution.",
         "zh-cn": "在右侧栏新增 Git 面板，直接管理会话工作目录所在的仓库：分支与上游状态、按文件或分组暂存、带差异视图的提交、提交历史泳道图、分支切换、储藏、fetch/pull/push，以及逐区冲突解决。",
@@ -338,13 +338,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.45574158484",
-          "publishTimestamp": 1795594528,
+          "version": "0.1.0-dev.49967609542",
+          "publishTimestamp": 1797478196,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.3 <0.2.3-0 || >=0.2.3-alpha.2 <0.2.4-0"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -365,7 +365,7 @@
         "en": "Gradle Tasks",
         "zh": "Gradle 任务"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-gradle-tasks@0.1.0-dev.43636420161/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-gradle-tasks@0.1.0-dev.49965788477/icon.svg",
       "description": {
         "en-us": "Browse every task of the current Gradle project in the DSH right Sidebar, grouped into folders by the group each task declares; double-click one to run it with the project wrapper and a chosen JDK, with the build output streamed back into the panel terminal.",
         "zh-cn": "在 DSH 右侧边栏浏览当前 Gradle 项目的全部任务，按声明的 group 分文件夹展示；双击任务即可用项目 wrapper 和选定的 JDK 运行，输出实时回传到面板终端。",
@@ -378,13 +378,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.43636420161",
-          "publishTimestamp": 1794687497,
+          "version": "0.1.0-dev.49965788477",
+          "publishTimestamp": 1797477337,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.2 <0.3.0"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -405,7 +405,7 @@
         "en": "LLM enhancements",
         "zh": "模型增强"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-llm-enhancement@0.1.0-dev.46272183520/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-llm-enhancement@0.1.0-dev.49968159706/icon.svg",
       "description": {
         "en-us": "Adds GPT-6.2 Responses instruction-history compatibility, provider reasoning defaults, and per-model native tool routing controls.",
         "zh-cn": "提供 GPT-6.2 Responses 主会话指令历史兼容、提供方默认推理强度和模型卡片原生工具路由开关。",
@@ -428,13 +428,13 @@
           }
         },
         {
-          "version": "0.1.0-dev.46272183520",
-          "publishTimestamp": 1795962220,
+          "version": "0.1.0-dev.49968159706",
+          "publishTimestamp": 1797478697,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.2 <0.3.0"
+            "dsh": "^0.3.0-rc.3"
           }
         }
       ]
@@ -485,7 +485,7 @@
         "en": "Reasoning Markdown Translation",
         "zh": "思考翻译格式增强"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-markdown-translation@0.1.0-dev.45574211155/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-markdown-translation@0.1.0-dev.49976161808/icon.svg",
       "description": {
         "en-us": "Preserve Markdown in streaming reasoning translations, with official translation and dsh-auxiliary model support.",
         "zh-cn": "保护思考翻译的 Markdown 格式，支持流式翻译，兼容官方翻译及 dsh-auxiliary 模型选择。",
@@ -498,13 +498,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.45574211155",
-          "publishTimestamp": 1795594469,
+          "version": "0.1.0-dev.49976161808",
+          "publishTimestamp": 1797482003,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-alpha.3 <0.2.3-0 || >=0.2.3-alpha.2 <0.2.4-0"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -525,7 +525,7 @@
         "en": "Mode builder",
         "zh": "模式构建器"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-mode-builder@0.1.0-dev.45752148624/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-mode-builder@0.1.0-dev.49975901607/icon.svg",
       "description": {
         "en-us": "Derive custom Agent modes from Standard, Minimal, PTC, Creator, or any existing mode in the plugin settings page: pick the tools and SKILL a mode keeps, then choose the new mode when starting a session.",
         "zh-cn": "在插件配置页从标准、极简、PTC、创造或任意既有模式派生自定义 Agent 模式：勾选要保留的工具与 SKILL，新建会话时直接选用。",
@@ -538,13 +538,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.45752148624",
-          "publishTimestamp": 1795665843,
+          "version": "0.1.0-dev.49975901607",
+          "publishTimestamp": 1797481945,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.1 <0.3.0"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -605,7 +605,7 @@
         "en": "Model Selector",
         "zh": "模型选择器"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-model-selector@0.1.0-dev.45789229339/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-model-selector@0.1.0-dev.49977729494/icon.svg",
       "description": {
         "en-us": "Four model picker layouts for the DeepSeek Harness composer, with searchable models, reasoning controls, and an animated Ultra mode for Agent Teams.",
         "zh-cn": "为 DeepSeek Harness 输入框提供四种模型选择器样式，支持搜索模型、选择推理强度和带动效的 Ultra 团队协作档位。",
@@ -618,13 +618,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.45789229339",
-          "publishTimestamp": 1795684341,
+          "version": "0.1.0-dev.49977729494",
+          "publishTimestamp": 1797482676,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.3"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -645,7 +645,7 @@
         "en": "Monaco editor",
         "zh": "Monaco 编辑器"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-monaco@0.2.0-dev.45439858583/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-monaco@0.3.0-dev.49965606122/icon.svg",
       "description": {
         "en-us": "Opens workspace text and code files in Monaco inside the right sidebar, editable and savable in place with a version guard against concurrent disk changes, and lets other plugins register languages, highlight rules, themes, commands and actions.",
         "zh-cn": "在右侧边栏用 Monaco 打开工作区里的文本与代码文件，可直接编辑并保存，保存带版本守卫以防覆盖磁盘上的并发修改；同时向其他插件开放语言、高亮规则、主题、命令与动作的注册接口。",
@@ -658,23 +658,23 @@
       },
       "versions": [
         {
-          "version": "0.2.0-dev.45439858583",
-          "publishTimestamp": 1795539340,
+          "version": "0.3.0",
+          "publishTimestamp": 1797477319,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.2 <0.3.0"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
-          "version": "0.0.1",
-          "publishTimestamp": 1794662381,
+          "version": "0.3.0-dev.49965606122",
+          "publishTimestamp": 1797477285,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.2 <0.3.0"
+            "dsh": "^0.3.0-rc.3"
           }
         }
       ]
@@ -685,7 +685,7 @@
         "en": "Network settings",
         "zh": "网络设置"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-network-settings@2.0.0-dev.45752171871/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-network-settings@2.0.0-dev.49970561933/icon.svg",
       "description": {
         "en-us": "User-Agent rewriting, HTTP/CONNECT/SOCKS5 proxy, and request retries. The next channel adds configurable response idle timeouts for HTTP and pi-ai.",
         "zh-cn": "支持 User-Agent 改写、HTTP/CONNECT/SOCKS5 代理和请求重试。开发版新增可配置的 HTTP 与 pi-ai 响应空闲超时。",
@@ -698,13 +698,13 @@
       },
       "versions": [
         {
-          "version": "2.0.0-dev.45752171871",
-          "publishTimestamp": 1795665687,
+          "version": "2.0.0-dev.49970561933",
+          "publishTimestamp": 1797479561,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.1.5"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -725,7 +725,7 @@
         "en": "npm Mirrors",
         "zh": "npm 镜像"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-npm-mirror@0.1.0-dev.45574178689/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-npm-mirror@0.1.0-dev.49968395440/icon.svg",
       "description": {
         "en-us": "Manage and prioritize npm registries from the DSH Add Plugin menu.",
         "zh-cn": "在 DSH 添加插件菜单中编辑 npm 仓库名称、URL 和尝试顺序。",
@@ -738,13 +738,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.45574178689",
-          "publishTimestamp": 1795594459,
+          "version": "0.1.0-dev.49968395440",
+          "publishTimestamp": 1797478517,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.3 <0.2.3-0 || >=0.2.3-alpha.2 <0.2.4-0"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -765,7 +765,7 @@
         "en": "Prompt Router",
         "zh": "提示词路由"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-prompt-router@0.1.0-dev.43640508356/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-prompt-router@0.1.0-dev.49970271237/icon.svg",
       "description": {
         "en-us": "Assemble each session's system prompt and tool whitelist from the YAML frontmatter of AGENTS.md and SKILL.md, a bound custom mode, and live runtime probes. Pinned rules are never truncated, scoped rules are budgeted by byte size, and a per-session guard rejects tools outside the whitelist.",
         "zh-cn": "按 AGENTS.md / SKILL.md 的 YAML 头部规则、已绑定的自定义模式与运行时探测，为每个会话动态拼装系统提示词与工具白名单：pinned 规则固顶不截断，scoped 规则按字节预算裁剪，白名单外的工具由会话守卫拒绝。",
@@ -778,13 +778,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.43640508356",
-          "publishTimestamp": 1794690201,
+          "version": "0.1.0-dev.49970271237",
+          "publishTimestamp": 1797479309,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-alpha.1"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -805,7 +805,7 @@
         "en": "Rich presence",
         "zh": "Discord 活动状态"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-rich-presence@0.4.0-dev.43711497271/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-rich-presence@0.4.0-dev.49966440897/icon.svg",
       "description": {
         "en-us": "Show the running agent's activity, model, and token usage in Discord Rich Presence, preserving session statistics across replay, resume, and compaction.",
         "zh-cn": "在 Discord Rich Presence 中展示运行中智能体的活动、模型和 Token 用量，并在会话重放、恢复和压缩后保留统计数据。",
@@ -818,13 +818,13 @@
       },
       "versions": [
         {
-          "version": "0.4.0-dev.43711497271",
-          "publishTimestamp": 1794744053,
+          "version": "0.4.0-dev.49966440897",
+          "publishTimestamp": 1797477670,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.2 <0.3.0"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -845,7 +845,7 @@
         "en": "Session tree",
         "zh": "树状会话"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-session-tree@0.1.0-dev.45574194865/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-session-tree@0.1.0-dev.49982445968/icon.svg",
       "description": {
         "en-us": "Tree-structured conversations for the official DSH chat: switch message branches, edit user messages in place, recall pending or sent input, and retry assistant replies. Stores the complete tree separately and exports the active path in the official session format.",
         "zh-cn": "为官方 DSH 聊天提供树状会话：切换消息分支、原位编辑用户消息、撤回答复和待发送输入、重试助手回复。完整树独立保存，激活路径以官方会话格式导出。",
@@ -858,13 +858,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.45574194865",
-          "publishTimestamp": 1795594458,
+          "version": "0.1.0-dev.49982445968",
+          "publishTimestamp": 1797484905,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "0.2.2-rc.1 || 0.2.2-rc.2 || 0.2.2-rc.3 || 0.2.2-rc.4 || 0.2.2-rc.5 || >=0.2.3-alpha.2 <0.2.4-0"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -885,7 +885,7 @@
         "en": "Shell selection",
         "zh": "Shell 选择"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-shell-select@1.0.1-dev.45805447508/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-shell-select@1.0.1-dev.49971631054/icon.svg",
       "description": {
         "en-us": "Choose the shell every agent command runs in — PowerShell, cmd, Git Bash, WSL, bash, zsh, fish or sh — with discovery, an explicit path override, per-shell status facts, a fixed self-test, and a refusal before any process exists when the selected shell cannot be confined.",
         "zh-cn": "选择每个智能体命令运行所用的 Shell——PowerShell、cmd、Git Bash、WSL、bash、zsh、fish 或 sh；支持自动探测、显式路径覆盖、逐 Shell 状态事实、固定自检，并在所选 Shell 无法被沙箱限制时于任何进程创建前拒绝执行。",
@@ -898,13 +898,13 @@
       },
       "versions": [
         {
-          "version": "1.0.1-dev.45805447508",
-          "publishTimestamp": 1795690534,
+          "version": "1.0.1-dev.49971631054",
+          "publishTimestamp": 1797480684,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-0"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -965,7 +965,7 @@
         "en": "Subagent control",
         "zh": "子代理控制"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-subagent-control@0.1.0-dev.45805571502/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-subagent-control@0.1.0-dev.49966372353/icon.svg",
       "description": {
         "en-us": "Registers subagent_status to inspect a subagent's work digest, context occupancy and model route, and subagent_control to compact, re-route, interrupt or wake it.",
         "zh-cn": "注册 subagent_status 观测子代理的工作摘要、上下文占用与模型路由，注册 subagent_control 对其执行压缩、切换模型、中断与唤醒。",
@@ -978,13 +978,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.45805571502",
-          "publishTimestamp": 1795690596,
+          "version": "0.1.0-dev.49966372353",
+          "publishTimestamp": 1797478247,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -1005,7 +1005,7 @@
         "en": "Subagent model introduction",
         "zh": "子代理介绍提示词"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-subagent-intro@0.1.0-dev.45752159673/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-subagent-intro@0.1.0-dev.49973476656/icon.svg",
       "description": {
         "en-us": "Injects a configurable introduction of subagent models right before the subagent tool description, so the model knows what each subagent model is good at before delegating.",
         "zh-cn": "在子代理工具说明之前注入可配置的子代理模型介绍，让模型在委派前就知道每个子代理模型擅长什么、适合在什么场景使用。",
@@ -1018,13 +1018,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.45752159673",
-          "publishTimestamp": 1795665685,
+          "version": "0.1.0-dev.49973476656",
+          "publishTimestamp": 1797480917,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.0-0"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -1045,7 +1045,7 @@
         "en": "External subagent panel",
         "zh": "外部子智能体面板"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-subagent-panel@0.1.0-dev.45768304118/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-subagent-panel@0.1.0-dev.49978331401/icon.svg",
       "description": {
         "en-us": "Open Codex and Claude Code tasks from the native subagent list to view live tool calls and intermediate output in the sidebar, and continue their native sessions. Requires the corresponding official subagent provider.",
         "zh-cn": "从原生子智能体列表打开 Codex、Claude Code 任务，在侧栏查看实时工具调用与中间输出，并在原生会话中继续发送消息。需启用对应的官方子智能体插件。",
@@ -1058,13 +1058,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.45768304118",
-          "publishTimestamp": 1795674658,
+          "version": "0.1.0-dev.49978331401",
+          "publishTimestamp": 1797483012,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.3 <0.2.3"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -1085,7 +1085,7 @@
         "en": "Synapse bridge",
         "zh": "Synapse 桥接"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-synapse@0.2.0-dev.46882986080/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-synapse@0.2.0-dev.49985418934/icon.svg",
       "description": {
         "en-us": "QQ and Discord chat bridging, GitHub PR/Issue review, local hybrid memory and Skill management powered by persistent DSH sessions",
         "zh-cn": "基于 DSH 驻留会话的 QQ 与 Discord 聊天桥接、GitHub PR/Issue 审查、本地混合记忆及 Skill 管理",
@@ -1098,13 +1098,13 @@
       },
       "versions": [
         {
-          "version": "0.2.0-dev.46882986080",
-          "publishTimestamp": 1796215548,
+          "version": "0.2.0-dev.49985418934",
+          "publishTimestamp": 1797486466,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.1.5"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -1125,7 +1125,7 @@
         "en": "Thought buddy",
         "zh": "思考搭子"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-thought-buddy@2.0.0-dev.43640621392/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-thought-buddy@2.0.0-dev.49976674564/icon.svg",
       "description": {
         "en-us": "A dynamic little avatar animation before the DeepSeek Harness \"deep diving\" state — GrokBot-style SVG animation or emoji carousel",
         "zh-cn": "在「Deep diving…」状态前插入动态小表情头像——GrokBot 风格 SVG 动画或 emoji 轮播",
@@ -1138,13 +1138,13 @@
       },
       "versions": [
         {
-          "version": "2.0.0-dev.43640621392",
-          "publishTimestamp": 1794690258,
+          "version": "2.0.0-dev.49976674564",
+          "publishTimestamp": 1797482182,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.1.5"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -1165,7 +1165,7 @@
         "en": "Interface experience",
         "zh": "界面体验"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-ui-experience@1.0.0-dev.43581858637/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-ui-experience@1.0.0-dev.49966377628/icon.svg",
       "description": {
         "en-us": "Makes the interface follow the Material You palette matugen generates on the system and unifies the interface border width, both toggled from a settings row.",
         "zh-cn": "让界面跟随系统 matugen 生成的 Material You 配色，并统一界面边框宽度，均可在设置行内开关。",
@@ -1178,13 +1178,13 @@
       },
       "versions": [
         {
-          "version": "1.0.0-dev.43581858637",
-          "publishTimestamp": 1794649596,
+          "version": "1.0.0-dev.49966377628",
+          "publishTimestamp": 1797477602,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.0-0"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -1205,7 +1205,7 @@
         "en": "Web Search (Browser)",
         "zh": "网页搜索（浏览器）"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-web-search@2.0.0-dev.45805571807/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-web-search@2.0.0-dev.49972880228/icon.svg",
       "description": {
         "en-us": "Local browser tools browser_web_search and browser_web_fetch with validated search results, text or Markdown extraction, and optional persistent browser sessions.",
         "zh-cn": "通过本机浏览器提供 browser_web_search 和 browser_web_fetch，支持搜索结果校验、纯文本或 Markdown 提取，以及可选的持久化浏览器会话。",
@@ -1218,13 +1218,13 @@
       },
       "versions": [
         {
-          "version": "2.0.0-dev.45805571807",
-          "publishTimestamp": 1795690885,
+          "version": "2.0.0-dev.49972880228",
+          "publishTimestamp": 1797480607,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.1.5"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -1245,7 +1245,7 @@
         "en": "Workspace groups",
         "zh": "工作区分区"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-workspace-group@0.1.0-dev.45343432795/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-workspace-group@0.1.0-dev.49977558632/icon.svg",
       "description": {
         "en-us": "Organize DSH workspaces into collapsible groups. Move workspaces with the context menu or drag and drop, automatically collapse workspace sessions while dragging, and persist group membership.",
         "zh-cn": "为 DSH 工作区创建可折叠分区，通过右键菜单或拖动归类；拖动时自动收起工作区会话列表，并保存分区和工作区归属。",
@@ -1258,13 +1258,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.45343432795",
-          "publishTimestamp": 1795503177,
+          "version": "0.1.0-dev.49977558632",
+          "publishTimestamp": 1797482697,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.3 <0.2.3"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
