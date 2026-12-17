@@ -7,6 +7,14 @@
 > 
 > — 古镇天Gugle
 
+## 2026/12/17
+
+### DeepSeek Harness 0.3.0-rc.4 发布
+
+#### 体验优化
+
+- 优化 Bash 工具的参数兼容性，执行时支持省略 `description` 参数直接运行命令 @koalazf99
+
 ## 2026/12/16
 
 ### DeepSeek Harness 0.3.0-rc.3 发布
