@@ -87,7 +87,7 @@
         "en": "Auxiliary models",
         "zh": "辅助模型"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-auxiliary@2.0.0-dev.49991199554/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-auxiliary@2.0.0-dev.50019216128/icon.svg",
       "description": {
         "en-us": "Auxiliary models for DeepSeek Harness",
         "zh-cn": "DeepSeek Harness 辅助模型插件",
@@ -100,8 +100,8 @@
       },
       "versions": [
         {
-          "version": "2.0.0-dev.49991199554",
-          "publishTimestamp": 1797488907,
+          "version": "2.0.0-dev.50019216128",
+          "publishTimestamp": 1797499545,
           "source": {
             "type": "npm"
           },
@@ -280,7 +280,7 @@
         "en": "Context menu actions",
         "zh": "右键菜单增强"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-context-menu@0.1.0/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-context-menu@0.1.0-dev.49966075336/icon.svg",
       "description": {
         "en-us": "Adds Ask agent to the right-click menu over settled agent output; the selection enters the composer as a quote.",
         "zh-cn": "在已完成的 agent 输出上右键时新增「询问agent」，将选中文本以引用形式插入输入框。",
@@ -295,6 +295,16 @@
         {
           "version": "0.1.0",
           "publishTimestamp": 1797477401,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        },
+        {
+          "version": "0.1.0-dev.49966075336",
+          "publishTimestamp": 1797493489,
           "source": {
             "type": "npm"
           },
@@ -524,6 +534,16 @@
           }
         },
         {
+          "version": "0.1.2-dev.50003860127",
+          "publishTimestamp": 1797493764,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        },
+        {
           "version": "0.1.1",
           "publishTimestamp": 1791643169,
           "source": {
@@ -543,7 +563,7 @@
         "en": "Inline shell (!)",
         "zh": "行内 Shell（!）"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-inline-shell@0.1.0/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-inline-shell@0.1.0-dev.49965797215/icon.svg",
       "description": {
         "en-us": "Run a shell command from the conversation: a prompt starting with ! executes locally and its command and output enter the same conversation.",
         "zh-cn": "行内 Shell（!）：在输入框发送以 ! 开头的消息，直接在当前对话工作区执行本地命令，并将命令及输出写入同一对话记录。",
@@ -558,6 +578,16 @@
         {
           "version": "0.1.0",
           "publishTimestamp": 1797477394,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        },
+        {
+          "version": "0.1.0-dev.49965797215",
+          "publishTimestamp": 1797493475,
           "source": {
             "type": "npm"
           },
@@ -714,7 +744,7 @@
     {
       "name": "@dsh-plugin/dsh-minecraft-gametest",
       "title": "DSH Minecraft GameTest",
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-minecraft-gametest@0.1.0/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-minecraft-gametest@0.1.0-dev.50003862543/icon.svg",
       "description": {
         "en-us": "Minecraft Java MCP controls, test recording, and NeoForge replay for DeepSeek Harness.",
         "zh-cn": "连接 Minecraft Java 版、获取游戏截图并录制和重放 NeoForge 测试的 MCP 插件。",
@@ -729,6 +759,16 @@
         {
           "version": "0.1.0",
           "publishTimestamp": 1797490450,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        },
+        {
+          "version": "0.1.0-dev.50003862543",
+          "publishTimestamp": 1797494122,
           "source": {
             "type": "npm"
           },
@@ -1070,19 +1110,7 @@
       "versions": [
         {
           "version": "0.4.0",
-          "publishTimestamp": 1797490097,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/dsh-plugins/dsh-pack-plugin",
-            "commit": "a1a2669db659afad5fc391313ebac589084a9026"
-          },
-          "engines": {
-            "dsh": "^0.3.0-rc.3"
-          }
-        },
-        {
-          "version": "0.4.0-dev.49995116739",
-          "publishTimestamp": 1797490583,
+          "publishTimestamp": 1797490909,
           "source": {
             "type": "npm"
           },
@@ -1091,8 +1119,8 @@
           }
         },
         {
-          "version": "0.0.1",
-          "publishTimestamp": 1795579663,
+          "version": "0.4.0-dev.49995116739",
+          "publishTimestamp": 1797490583,
           "source": {
             "type": "npm"
           },
@@ -1428,7 +1456,7 @@
         "en": "Synapse bridge",
         "zh": "Synapse 桥接"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-synapse@0.2.0-dev.49985418934/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-synapse@0.2.0-dev.50027921626/icon.svg",
       "description": {
         "en-us": "QQ and Discord chat bridging, GitHub PR/Issue review, local hybrid memory and Skill management powered by persistent DSH sessions",
         "zh-cn": "基于 DSH 驻留会话的 QQ 与 Discord 聊天桥接、GitHub PR/Issue 审查、本地混合记忆及 Skill 管理",
@@ -1441,8 +1469,8 @@
       },
       "versions": [
         {
-          "version": "0.2.0-dev.49985418934",
-          "publishTimestamp": 1797486466,
+          "version": "0.2.0-dev.50027921626",
+          "publishTimestamp": 1797502681,
           "source": {
             "type": "npm"
           },
