@@ -87,7 +87,7 @@
         "en": "Auxiliary models",
         "zh": "辅助模型"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-auxiliary@2.0.0-dev.46246607995/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-auxiliary@2.0.0-dev.49991199554/icon.svg",
       "description": {
         "en-us": "Auxiliary models for DeepSeek Harness",
         "zh-cn": "DeepSeek Harness 辅助模型插件",
@@ -100,13 +100,13 @@
       },
       "versions": [
         {
-          "version": "2.0.0-dev.46246607995",
-          "publishTimestamp": 1795944093,
+          "version": "2.0.0-dev.49991199554",
+          "publishTimestamp": 1797488907,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.1.5"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -116,7 +116,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.1.5"
+            "dsh": "^0.3.0-rc.3"
           }
         }
       ]
@@ -169,7 +169,7 @@
         "ru": "Провайдер Claude",
         "zh": "Claude 提供商"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-claude-provider@0.9.1-dev.45768479121/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-claude-provider@0.9.1-dev.49970144859/icon.svg",
       "description": {
         "en-us": "Adds a dedicated Claude provider type with an Anthropic Messages form, a per-model adaptive thinking switch, thinking budgets for budget-driven models, paginated Anthropic model discovery that fills recorded capacities for known Claude models, a per-route prompt-cache lifetime, and mixed 5-minute/1-hour cache lifetimes per request section.",
         "zh-cn": "新增专用的 Claude 提供商类型，提供 Anthropic Messages 表单、逐模型自适应思考开关、预算思考模型的思考 token 预算、分页的 Anthropic 模型探测并为已知 Claude 模型预填录制的容量参数，以及按路由设置的提示缓存时长与按请求分段混合的 5 分钟／1 小时缓存时长。",
@@ -182,13 +182,13 @@
       },
       "versions": [
         {
-          "version": "0.9.1-dev.45768479121",
-          "publishTimestamp": 1795674734,
+          "version": "0.9.1-dev.49970144859",
+          "publishTimestamp": 1797489094,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.2 <0.3.0"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -198,7 +198,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.2 <0.3.0"
+            "dsh": "^0.3.0-rc.3"
           }
         }
       ]
@@ -235,6 +235,71 @@
           },
           "engines": {
             "dsh": ">=0.1.0-rc.6 <0.1.6-alpha.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@dsh-prism/dsh-concierge-ui",
+      "title": {
+        "de": "Prism-Chat",
+        "en": "Prism chat",
+        "es": "Chat de Prism",
+        "fr": "Conversation Prism",
+        "ja": "プリズムチャット",
+        "pt": "Conversa do Prism",
+        "ru": "Чат Призмы",
+        "zh": "棱镜对话"
+      },
+      "description": {
+        "en-us": "Configure Prism in the DSH web app, chat across projects, select layer models, and inspect delegated task cards.",
+        "zh-cn": "棱镜对话界面：在 DSH Web 应用中配置棱镜、跨项目对话、选择层级模型并查看折叠任务卡。",
+        "en": "Configure Prism in the DSH web app, chat across projects, select layer models, and inspect delegated task cards.",
+        "zh": "棱镜对话界面：在 DSH Web 应用中配置棱镜、跨项目对话、选择层级模型并查看折叠任务卡。"
+      },
+      "homepage": "https://github.com/dsh-plugins/dsh-concierge-ui",
+      "repository": {
+        "url": "https://github.com/dsh-plugins/dsh-concierge-ui"
+      },
+      "versions": [
+        {
+          "version": "0.3.0",
+          "publishTimestamp": 1797489480,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@dsh-plugin/dsh-context-menu",
+      "title": {
+        "en": "Context menu actions",
+        "zh": "右键菜单增强"
+      },
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-context-menu@0.1.0/icon.svg",
+      "description": {
+        "en-us": "Adds Ask agent to the right-click menu over settled agent output; the selection enters the composer as a quote.",
+        "zh-cn": "在已完成的 agent 输出上右键时新增「询问agent」，将选中文本以引用形式插入输入框。",
+        "en": "Adds Ask agent to the right-click menu over settled agent output; the selection enters the composer as a quote.",
+        "zh": "在已完成的 agent 输出上右键时新增「询问agent」，将选中文本以引用形式插入输入框。"
+      },
+      "homepage": "https://github.com/dsh-plugins/dsh-context-menu",
+      "repository": {
+        "url": "https://github.com/dsh-plugins/dsh-context-menu"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797477401,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
           }
         }
       ]
@@ -314,7 +379,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.1.5"
+            "dsh": "^0.3.0-rc.3"
           }
         }
       ]
@@ -400,6 +465,109 @@
       ]
     },
     {
+      "name": "@dsh-prism/dsh-im-gateway",
+      "title": {
+        "de": "Prism-Nachrichtengateway",
+        "en": "Prism messaging gateway",
+        "es": "Pasarela de mensajería de Prism",
+        "fr": "Passerelle de messagerie Prism",
+        "ja": "プリズムメッセージゲートウェイ",
+        "pt": "Gateway de mensagens do Prism",
+        "ru": "Шлюз сообщений Призмы",
+        "zh": "棱镜即时消息网关"
+      },
+      "description": {
+        "en-us": "Connect Prism to seven messaging channels for private conversations, proactive replies, and task status updates.",
+        "zh-cn": "棱镜即时消息网关：连接七种即时通讯渠道，将私聊映射到持久对话并投递主动回复与任务状态。",
+        "en": "Connect Prism to seven messaging channels for private conversations, proactive replies, and task status updates.",
+        "zh": "棱镜即时消息网关：连接七种即时通讯渠道，将私聊映射到持久对话并投递主动回复与任务状态。"
+      },
+      "homepage": "https://github.com/dsh-plugins/dsh-im-gateway",
+      "repository": {
+        "url": "https://github.com/dsh-plugins/dsh-im-gateway"
+      },
+      "versions": [
+        {
+          "version": "0.3.0",
+          "publishTimestamp": 1797489351,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@dsh-plugin/dsh-image-annotate",
+      "title": "DSH Image Annotate",
+      "description": {
+        "en-us": "Annotation pen for the DeepSeek Harness image lightbox: draw, label, drag or edit marks, and send the annotated PNG directly into the composer.",
+        "zh-cn": "给 DeepSeek Harness 图片预览加一支画笔：画框标注、文字说明、随时拖动修改，并一键把标注 PNG 加入输入框发给模型。",
+        "en": "Annotation pen for the DeepSeek Harness image lightbox: draw, label, drag or edit marks, and send the annotated PNG directly into the composer.",
+        "zh": "给 DeepSeek Harness 图片预览加一支画笔：画框标注、文字说明、随时拖动修改，并一键把标注 PNG 加入输入框发给模型。"
+      },
+      "homepage": "https://github.com/dsh-plugins/dsh-image-annotate",
+      "repository": {
+        "url": "https://github.com/dsh-plugins/dsh-image-annotate"
+      },
+      "versions": [
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1797477516,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1791643169,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/dsh-plugins/dsh-image-annotate",
+            "commit": "44d7d74603dc6519b0276f2b62690a53beec0d8c"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@dsh-plugin/dsh-inline-shell",
+      "title": {
+        "en": "Inline shell (!)",
+        "zh": "行内 Shell（!）"
+      },
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-inline-shell@0.1.0/icon.svg",
+      "description": {
+        "en-us": "Run a shell command from the conversation: a prompt starting with ! executes locally and its command and output enter the same conversation.",
+        "zh-cn": "行内 Shell（!）：在输入框发送以 ! 开头的消息，直接在当前对话工作区执行本地命令，并将命令及输出写入同一对话记录。",
+        "en": "Run a shell command from the conversation: a prompt starting with ! executes locally and its command and output enter the same conversation.",
+        "zh": "行内 Shell（!）：在输入框发送以 ! 开头的消息，直接在当前对话工作区执行本地命令，并将命令及输出写入同一对话记录。"
+      },
+      "homepage": "https://github.com/dsh-plugins/dsh-inline-shell",
+      "repository": {
+        "url": "https://github.com/dsh-plugins/dsh-inline-shell"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797477394,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        }
+      ]
+    },
+    {
       "name": "@dsh-plugin/dsh-llm-enhancement",
       "title": {
         "en": "LLM enhancements",
@@ -424,7 +592,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.2 <0.3.0"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -435,46 +603,6 @@
           },
           "engines": {
             "dsh": "^0.3.0-rc.3"
-          }
-        }
-      ]
-    },
-    {
-      "name": "@dsh-plugin/dsh-loader",
-      "title": {
-        "en": "Plugin loader",
-        "zh": "插件加载器"
-      },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-loader@2.0.0-dev.45752173879/icon.svg",
-      "description": {
-        "en-us": "A version-aware runtime compatibility shim that keeps third-party plugins working unchanged across dsh upgrades",
-        "zh-cn": "版本感知的运行时兼容层，让第三方插件在 dsh 升级后无需修改即可继续工作",
-        "en": "A version-aware runtime compatibility shim that keeps third-party plugins working unchanged across dsh upgrades",
-        "zh": "版本感知的运行时兼容层，让第三方插件在 dsh 升级后无需修改即可继续工作"
-      },
-      "homepage": "https://github.com/dsh-plugins/dsh-loader",
-      "repository": {
-        "url": "https://github.com/dsh-plugins/dsh-loader"
-      },
-      "versions": [
-        {
-          "version": "2.0.0-dev.45752173879",
-          "publishTimestamp": 1795665703,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {
-            "dsh": ">=0.1.5"
-          }
-        },
-        {
-          "version": "1.3.5",
-          "publishTimestamp": 1788799810,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {
-            "dsh": ">=0.1.5"
           }
         }
       ]
@@ -515,6 +643,97 @@
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.2 <0.2.3-0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@dsh-prism/dsh-memory",
+      "title": {
+        "en": "Prism Memory",
+        "zh": "棱镜记忆"
+      },
+      "description": {
+        "en-us": "Store and retrieve Prism memories across workspaces in the same DSH profile using SQLite and local or remote embeddings.",
+        "zh-cn": "棱镜记忆：通过 SQLite 与本地或远程向量检索，在同一 DSH 配置档的工作区之间保存与查找记忆。",
+        "en": "Store and retrieve Prism memories across workspaces in the same DSH profile using SQLite and local or remote embeddings.",
+        "zh": "棱镜记忆：通过 SQLite 与本地或远程向量检索，在同一 DSH 配置档的工作区之间保存与查找记忆。"
+      },
+      "homepage": "https://github.com/dsh-plugins/dsh-memory",
+      "repository": {
+        "url": "https://github.com/dsh-plugins/dsh-memory"
+      },
+      "versions": [
+        {
+          "version": "0.4.0",
+          "publishTimestamp": 1797487331,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@dsh-prism/dsh-mesh-node",
+      "title": {
+        "de": "Prism-Mesh-Knoten",
+        "en": "Prism Mesh node",
+        "es": "Nodo Mesh de Prism",
+        "fr": "Nœud Mesh Prism",
+        "ja": "プリズム Mesh ノード",
+        "pt": "Nó Mesh do Prism",
+        "ru": "Узел Mesh Призмы",
+        "zh": "棱镜 Mesh 节点"
+      },
+      "description": {
+        "en-us": "Authenticate peer devices and delegate Prism tasks over encrypted WebRTC DataChannels as remote DSH subagents.",
+        "zh-cn": "棱镜 Mesh 节点：认证对端设备并通过加密通道将远程 DSH 会话作为子代理执行，回传任务进度。",
+        "en": "Authenticate peer devices and delegate Prism tasks over encrypted WebRTC DataChannels as remote DSH subagents.",
+        "zh": "棱镜 Mesh 节点：认证对端设备并通过加密通道将远程 DSH 会话作为子代理执行，回传任务进度。"
+      },
+      "homepage": "https://github.com/dsh-plugins/dsh-mesh-node",
+      "repository": {
+        "url": "https://github.com/dsh-plugins/dsh-mesh-node"
+      },
+      "versions": [
+        {
+          "version": "0.3.0",
+          "publishTimestamp": 1797489328,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@dsh-plugin/dsh-minecraft-gametest",
+      "title": "DSH Minecraft GameTest",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-minecraft-gametest@0.1.0/icon.svg",
+      "description": {
+        "en-us": "Minecraft Java MCP controls, test recording, and NeoForge replay for DeepSeek Harness.",
+        "zh-cn": "连接 Minecraft Java 版、获取游戏截图并录制和重放 NeoForge 测试的 MCP 插件。",
+        "en": "Minecraft Java MCP controls, test recording, and NeoForge replay for DeepSeek Harness.",
+        "zh": "连接 Minecraft Java 版、获取游戏截图并录制和重放 NeoForge 测试的 MCP 插件。"
+      },
+      "homepage": "https://github.com/dsh-plugins/dsh-minecraft-gametest",
+      "repository": {
+        "url": "https://github.com/dsh-plugins/dsh-minecraft-gametest"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797490450,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
           }
         }
       ]
@@ -565,7 +784,7 @@
         "en": "Model Prompts",
         "zh": "模型专用提示词"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-model-prompt@0.1.0-dev.45789519286/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-model-prompt@0.1.0-dev.49966079245/icon.svg",
       "description": {
         "en-us": "Matches prompt files against the current model and injects their guidance into the system prompt, replacing the prompt head when the model changes.",
         "zh-cn": "按当前模型匹配提示词文件并向系统提示词注入专用指导，切换模型时替换头部而不是追加过期内容。",
@@ -578,13 +797,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.45789519286",
-          "publishTimestamp": 1795684411,
+          "version": "0.1.0-dev.49966079245",
+          "publishTimestamp": 1797488788,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.0-0"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -685,7 +904,7 @@
         "en": "Network settings",
         "zh": "网络设置"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-network-settings@2.0.0-dev.49970561933/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-network-settings@2.0.0-dev.49991153731/icon.svg",
       "description": {
         "en-us": "User-Agent rewriting, HTTP/CONNECT/SOCKS5 proxy, and request retries. The next channel adds configurable response idle timeouts for HTTP and pi-ai.",
         "zh-cn": "支持 User-Agent 改写、HTTP/CONNECT/SOCKS5 代理和请求重试。开发版新增可配置的 HTTP 与 pi-ai 响应空闲超时。",
@@ -698,8 +917,8 @@
       },
       "versions": [
         {
-          "version": "2.0.0-dev.49970561933",
-          "publishTimestamp": 1797479561,
+          "version": "2.0.0-dev.49991153731",
+          "publishTimestamp": 1797488775,
           "source": {
             "type": "npm"
           },
@@ -714,7 +933,47 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.1.5"
+            "dsh": "^0.3.0-rc.3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@dsh-plugin/dsh-nexus",
+      "title": {
+        "en": "CLI Providers (Codex / Claude Code / Antigravity)",
+        "zh": "CLI 模型源 (Codex / Claude Code / Antigravity)"
+      },
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-nexus@0.1.1-dev.49967185364/icon.svg",
+      "description": {
+        "en-us": "Register locally installed Codex, Claude Code, and Antigravity CLIs as native DSH LLM providers with live model/effort discovery and full Standard & PTC tool support.",
+        "zh-cn": "将本地安装的 Codex、Claude Code 与 Antigravity CLI 接入 DSH 原生模型选择与推理体系，兼容标准模式、PTC 模式与全部 DSH 工具。",
+        "en": "Register locally installed Codex, Claude Code, and Antigravity CLIs as native DSH LLM providers with live model/effort discovery and full Standard & PTC tool support.",
+        "zh": "将本地安装的 Codex、Claude Code 与 Antigravity CLI 接入 DSH 原生模型选择与推理体系，兼容标准模式、PTC 模式与全部 DSH 工具。"
+      },
+      "homepage": "https://github.com/dsh-plugins/dsh-nexus",
+      "repository": {
+        "url": "https://github.com/dsh-plugins/dsh-nexus"
+      },
+      "versions": [
+        {
+          "version": "0.1.1-dev.49967185364",
+          "publishTimestamp": 1797478246,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796655178,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
           }
         }
       ]
@@ -755,6 +1014,90 @@
           },
           "engines": {
             "dsh": "0.2.2-rc.3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@dsh-prism/dsh-orchestrator",
+      "title": {
+        "de": "Prism-Aufgabensteuerung",
+        "en": "Prism orchestration",
+        "es": "Orquestación de Prism",
+        "fr": "Orchestration Prism",
+        "ja": "プリズムのタスク管理",
+        "pt": "Orquestração do Prism",
+        "ru": "Оркестрация Призмы",
+        "zh": "棱镜任务编排"
+      },
+      "description": {
+        "en-us": "Coordinate Prism conversations, project planners, and task executors across workspaces with enforced tool permissions.",
+        "zh-cn": "棱镜任务编排：管理交互、规划和执行会话，约束工具权限并跨工作区派发任务。",
+        "en": "Coordinate Prism conversations, project planners, and task executors across workspaces with enforced tool permissions.",
+        "zh": "棱镜任务编排：管理交互、规划和执行会话，约束工具权限并跨工作区派发任务。"
+      },
+      "homepage": "https://github.com/dsh-plugins/dsh-orchestrator",
+      "repository": {
+        "url": "https://github.com/dsh-plugins/dsh-orchestrator"
+      },
+      "versions": [
+        {
+          "version": "0.4.0",
+          "publishTimestamp": 1797488507,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@dsh-plugin/dsh-pack-plugin",
+      "title": "DSH Pack Plugin",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-pack-plugin@0.4.0-dev.49995116739/icons/folder-zip-line.svg",
+      "description": {
+        "en-us": "Native .dspack bundle manager for DeepSeek Harness: export/import packs, switch multiple profiles, browse pack market, and configure workspaces.",
+        "zh-cn": "DSH 整合包（.dspack）插件 bundle：支持 .dspack 导出/导入、多 profile 切换、市场浏览与工作区配置。",
+        "en": "Native .dspack bundle manager for DeepSeek Harness: export/import packs, switch multiple profiles, browse pack market, and configure workspaces.",
+        "zh": "DSH 整合包（.dspack）插件 bundle：支持 .dspack 导出/导入、多 profile 切换、市场浏览与工作区配置。"
+      },
+      "homepage": "https://github.com/dsh-plugins/dsh-pack-plugin",
+      "repository": {
+        "url": "https://github.com/dsh-plugins/dsh-pack-plugin"
+      },
+      "versions": [
+        {
+          "version": "0.4.0",
+          "publishTimestamp": 1797490097,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/dsh-plugins/dsh-pack-plugin",
+            "commit": "a1a2669db659afad5fc391313ebac589084a9026"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        },
+        {
+          "version": "0.4.0-dev.49995116739",
+          "publishTimestamp": 1797490583,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        },
+        {
+          "version": "0.0.1",
+          "publishTimestamp": 1795579663,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
           }
         }
       ]
@@ -925,7 +1268,7 @@
         "en": "Disable Spellcheck",
         "zh": "禁用拼写检查"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-spellcheck-off@0.1.0-dev.43478645375/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-spellcheck-off@0.1.0-dev.49966075504/icon.svg",
       "description": {
         "en-us": "Turns off browser spellcheck for every text input in the DSH Web UI, removing the red squiggles shown while typing Chinese, code, and proper nouns.",
         "zh-cn": "关闭 DSH Web 界面所有文本输入框的浏览器原生拼写检查，消除输入中文、代码、专有名词时出现的红色波浪下划线。",
@@ -938,13 +1281,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.43478645375",
-          "publishTimestamp": 1794593066,
+          "version": "0.1.0-dev.49966075504",
+          "publishTimestamp": 1797488957,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.0-0"
+            "dsh": "^0.3.0-rc.3"
           }
         },
         {
@@ -1114,7 +1457,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.1.5"
+            "dsh": "^0.3.0-rc.3"
           }
         }
       ]
@@ -1154,7 +1497,42 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.1.5"
+            "dsh": "^0.3.0-rc.3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@dsh-prism/dsh-triggers",
+      "title": {
+        "de": "Prism-Ereignisauslöser",
+        "en": "Prism Event Triggers",
+        "es": "Disparadores de eventos de Prism",
+        "fr": "Déclencheurs d’événements Prism",
+        "ja": "プリズムイベントトリガー",
+        "pt": "Gatilhos de eventos do Prism",
+        "ru": "Триггеры событий Призмы",
+        "zh": "棱镜事件触发器"
+      },
+      "description": {
+        "en-us": "Schedule Prism conversation events and mount isolated TypeScript event providers for cron, sensor, and webhook signals.",
+        "zh-cn": "棱镜事件触发器：将定时任务、外部感知信号与隔离的自定义 TypeScript 事件投递到棱镜对话。",
+        "en": "Schedule Prism conversation events and mount isolated TypeScript event providers for cron, sensor, and webhook signals.",
+        "zh": "棱镜事件触发器：将定时任务、外部感知信号与隔离的自定义 TypeScript 事件投递到棱镜对话。"
+      },
+      "homepage": "https://github.com/dsh-plugins/dsh-triggers",
+      "repository": {
+        "url": "https://github.com/dsh-plugins/dsh-triggers"
+      },
+      "versions": [
+        {
+          "version": "0.3.0",
+          "publishTimestamp": 1797487273,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
           }
         }
       ]
@@ -1234,7 +1612,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.1.5"
+            "dsh": "^0.3.0-rc.3"
           }
         }
       ]
@@ -1275,6 +1653,41 @@
           },
           "engines": {
             "dsh": ">=0.2.2-rc.3 <0.2.3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@dsh-prism/dsh-workspace-registry",
+      "title": {
+        "de": "Projektmetadaten-Verzeichnis",
+        "en": "Project metadata registry",
+        "es": "Registro de metadatos de proyectos",
+        "fr": "Registre des métadonnées des projets",
+        "ja": "プロジェクトメタデータレジストリ",
+        "pt": "Registro de metadados de projetos",
+        "ru": "Реестр метаданных проектов",
+        "zh": "项目元数据注册表"
+      },
+      "description": {
+        "en-us": "Register project folders, tool permissions, and worker nodes so Prism can find and resolve authorized workspaces.",
+        "zh-cn": "棱镜项目元数据注册表：索引授权项目的技术栈、节点与工具权限，并在宿主解析工作区。",
+        "en": "Register project folders, tool permissions, and worker nodes so Prism can find and resolve authorized workspaces.",
+        "zh": "棱镜项目元数据注册表：索引授权项目的技术栈、节点与工具权限，并在宿主解析工作区。"
+      },
+      "homepage": "https://github.com/dsh-plugins/dsh-workspace-registry",
+      "repository": {
+        "url": "https://github.com/dsh-plugins/dsh-workspace-registry"
+      },
+      "versions": [
+        {
+          "version": "0.3.1",
+          "publishTimestamp": 1797487599,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
           }
         }
       ]
