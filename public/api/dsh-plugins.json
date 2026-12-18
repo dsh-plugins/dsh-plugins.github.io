@@ -984,7 +984,7 @@
         "en": "CLI Providers (Codex / Claude Code / Antigravity)",
         "zh": "CLI 模型源 (Codex / Claude Code / Antigravity)"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-nexus@0.1.1-dev.49967185364/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-nexus@0.1.1-dev.50267594165/icon.svg",
       "description": {
         "en-us": "Register locally installed Codex, Claude Code, and Antigravity CLIs as native DSH LLM providers with live model/effort discovery and full Standard & PTC tool support.",
         "zh-cn": "将本地安装的 Codex、Claude Code 与 Antigravity CLI 接入 DSH 原生模型选择与推理体系，兼容标准模式、PTC 模式与全部 DSH 工具。",
@@ -997,8 +997,8 @@
       },
       "versions": [
         {
-          "version": "0.1.1-dev.49967185364",
-          "publishTimestamp": 1797478246,
+          "version": "0.1.1-dev.50267594165",
+          "publishTimestamp": 1797586773,
           "source": {
             "type": "npm"
           },
