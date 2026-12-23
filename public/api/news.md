@@ -7,6 +7,14 @@
 > 
 > — 古镇天Gugle
 
+## 2026/12/23
+
+### DeepSeek Harness 0.3.0-rc.5 发布
+
+#### 体验优化
+
+- 优化 pwsh 工具的参数兼容性，执行时支持省略 `description` 参数直接运行命令；同时优化前台命令超时转入后台时的状态显示 @mektpoy
+
 ## 2026/12/17
 
 ### DeepSeek Harness 0.3.0-rc.4 发布
