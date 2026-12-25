@@ -1,9 +1,21 @@
 <script setup lang="ts">
+import { computed, ref, type Component } from 'vue'
+import {
+  Avatar,
+  Collapse,
+  CollapseItem,
+  Descriptions,
+  DescriptionsItem,
+  Tooltip,
+} from '@dsh-plugin/dsh-ui-components-vue'
+import { IconBook, IconCheckCircle, IconLayers, IconSafe } from '@dsh-plugin/dsh-ui-components-vue/icons'
+import { formatRelativeDate } from '../api/plugins'
+import { useCatalog } from '../composables/useCatalog'
 import { useI18n } from '../i18n'
-import IconGlyph from './ui/IconGlyph.vue'
 import Reveal from './ui/Reveal.vue'
 
-const { t, d } = useI18n()
+const { d, lang, t } = useI18n()
+const { stats } = useCatalog()
 
 const members = [
   { login: 'CooStack' },
@@ -14,6 +26,48 @@ const members = [
   { login: 'WhereisFff' },
   { login: 'ZhuRuoLing' },
 ] as const
+
+const failedAvatars = ref<Set<string>>(new Set())
+
+const pointIcons: Record<string, Component> = {
+  layers: IconLayers,
+  safe: IconSafe,
+  book: IconBook,
+  check: IconCheckCircle,
+}
+
+const licenses = ['MIT', 'BSD-3-Clause', 'LGPL-3.0', 'GPL-3.0'] as const
+
+const orgFacts = computed(() => {
+  const s = stats.value
+  return [
+    { key: 'created', label: 'created', value: '2026-08-15' },
+    { key: 'catalog', label: 'catalog plugins', value: s.totalPlugins > 0 ? String(s.totalPlugins) : '—' },
+    {
+      key: 'scopes',
+      label: 'scopes',
+      value: `@dsh-plugin (${s.dshPluginCount}) · @dsh-prism (${s.prismCount})`,
+    },
+    { key: 'members', label: 'members', value: String(members.length) },
+    {
+      key: 'updated',
+      label: t('stats.updated'),
+      value: s.latestUpdatedTs > 0 ? formatRelativeDate(s.latestUpdatedTs, lang.value) : '—',
+    },
+    { key: 'licenses', label: 'licenses', value: '' },
+  ]
+})
+
+function onAvatarError(login: string): void {
+  if (failedAvatars.value.has(login)) return
+  const next = new Set(failedAvatars.value)
+  next.add(login)
+  failedAvatars.value = next
+}
+
+function initials(login: string): string {
+  return login.slice(0, 2).toUpperCase()
+}
 </script>
 
 <template>
@@ -21,50 +75,80 @@ const members = [
     <div class="container">
       <div class="about-grid">
         <Reveal>
-          <div class="section-head">
+          <div class="about-left">
             <p class="eyebrow">{{ t('about.eyebrow') }}</p>
             <h2 class="section-title">{{ t('about.title') }}</h2>
             <p class="section-lead">{{ t('about.lead') }}</p>
 
-            <div class="maintainer">
+            <div class="maintainer-block">
               <span class="maintainer-label">{{ t('about.maintainer') }}</span>
               <div class="maintainer-list">
-                <a
-                  v-for="m in members"
-                  :key="m.login"
-                  class="maintainer-person"
-                  :href="`https://github.com/${m.login}`"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <span class="maintainer-avatar" aria-hidden="true">
-                    <IconGlyph name="heart" :size="14" :stroke="1.8" />
-                  </span>
-                  {{ m.login }}
-                </a>
+                <Tooltip v-for="m in members" :key="m.login" :content="`github.com/${m.login}`">
+                  <a
+                    class="maintainer-chip"
+                    :href="`https://github.com/${m.login}`"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <Avatar :size="28" class="maintainer-avatar">
+                      <img
+                        v-if="!failedAvatars.has(m.login)"
+                        :src="`https://github.com/${m.login}.png?size=96`"
+                        :alt="m.login"
+                        loading="lazy"
+                        @error="onAvatarError(m.login)"
+                      />
+                      <span v-else class="avatar-fallback">{{ initials(m.login) }}</span>
+                    </Avatar>
+                    <span>{{ m.login }}</span>
+                  </a>
+                </Tooltip>
               </div>
             </div>
 
-            <div class="org-facts">
-              <div class="fact-row"><span>created</span><strong>2026-08-15</strong></div>
-              <div class="fact-row"><span>public repos</span><strong>10</strong></div>
-              <div class="fact-row"><span>members</span><strong>7</strong></div>
-              <div class="fact-row"><span>npm scope</span><strong>@dsh-plugin</strong></div>
-              <div class="fact-row"><span>licenses</span><strong>LGPL-3.0 · BSD-3-Clause · MIT · GPL-3.0</strong></div>
+            <div class="org-desc-wrap">
+              <Descriptions :column="1" bordered size="small">
+                <DescriptionsItem v-for="fact in orgFacts" :key="fact.key" :label="fact.label">
+                  <span v-if="fact.key === 'licenses'" class="license-list">
+                    <span v-for="(lic, idx) in licenses" :key="lic" class="license-token">
+                      <span v-if="idx > 0" class="license-sep" aria-hidden="true">· </span>{{ lic }}
+                    </span>
+                  </span>
+                  <span v-else class="fact-val">{{ fact.value }}</span>
+                </DescriptionsItem>
+              </Descriptions>
             </div>
           </div>
         </Reveal>
 
-        <div class="about-points">
-          <Reveal v-for="(p, i) in d.about.points" :key="p.title" :delay="i * 90">
-            <div class="about-point">
-              <span class="about-point-icon">
-                <IconGlyph :name="p.icon" :size="17" :stroke="1.8" />
-              </span>
-              <div>
-                <h3 class="about-point-title">{{ p.title }}</h3>
-                <p class="about-point-desc">{{ p.desc }}</p>
+        <div class="about-right">
+          <div class="points-list">
+            <Reveal v-for="(p, i) in d.about.points" :key="p.title" :delay="i * 65">
+              <div class="point-row">
+                <span class="point-icon" aria-hidden="true">
+                  <component :is="pointIcons[p.icon] ?? IconLayers" :size="17" />
+                </span>
+                <div>
+                  <h3 class="point-title">{{ p.title }}</h3>
+                  <p class="point-desc">{{ p.desc }}</p>
+                </div>
               </div>
+            </Reveal>
+          </div>
+
+          <Reveal :delay="240">
+            <div class="faq-block">
+              <h3 class="faq-heading">{{ t('about.faqTitle') }}</h3>
+              <Collapse :default-active-key="['0']" accordion class="faq-collapse">
+                <CollapseItem
+                  v-for="(item, idx) in d.about.faq"
+                  :key="item.q"
+                  :header="item.q"
+                  :name="String(idx)"
+                >
+                  <p class="faq-answer">{{ item.a }}</p>
+                </CollapseItem>
+              </Collapse>
             </div>
           </Reveal>
         </div>
@@ -75,157 +159,182 @@ const members = [
 
 <style scoped>
 .about {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--site-border);
 }
 
 .about-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: var(--sp-8);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: var(--sp-7);
   align-items: start;
 }
 
-.maintainer {
+.maintainer-block {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
   gap: var(--sp-3);
   margin-top: var(--sp-6);
 }
 
 .maintainer-label {
-  flex: none;
-  padding-top: 8px;
+  font-family: var(--font-mono);
   font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--text-3);
-  font-family: var(--font-mono);
+  color: var(--site-ink-3);
 }
 
 .maintainer-list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-2);
+  gap: 8px;
 }
 
-.maintainer-person {
+.maintainer-chip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px 6px 6px;
+  padding: 5px 12px 5px 6px;
   border-radius: var(--r-full);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   font-weight: 600;
-  color: var(--text-1);
-  background: oklch(0.16 0.04 265 / 0.8);
-  border: 1px solid var(--border);
-  transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  color: var(--site-ink);
+  background: var(--site-glass);
+  border: 1px solid var(--site-border);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
 
-.maintainer-person:hover {
-  border-color: var(--border-strong);
+.maintainer-chip:hover {
+  border-color: var(--spotlight-border);
   transform: translateY(-1px);
 }
 
-.maintainer-person :deep(svg:last-child) {
-  color: var(--text-3);
-}
-
 .maintainer-avatar {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  color: #fecdd3;
-  background: linear-gradient(135deg, rgb(91 127 229 / 0.5), rgb(139 92 246 / 0.5));
+  background: var(--accent-soft);
+  color: var(--accent-soft-foreground);
+  flex: none;
 }
 
-/* org fact sheet */
-.org-facts {
-  margin-top: var(--sp-6);
-  padding: var(--sp-4) var(--sp-5);
-  border-radius: var(--r-lg);
-  background: oklch(0.14 0.035 265 / 0.75);
-  border: 1px solid var(--border);
+.avatar-fallback {
   font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
 }
 
-.fact-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-4);
-  padding-block: var(--sp-3);
-  border-bottom: 1px solid var(--border);
+.org-desc-wrap {
+  margin-top: var(--sp-6);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--site-glass);
+}
+
+.fact-val,
+.license-list {
+  font-family: var(--font-mono);
   font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--site-ink);
 }
 
-.fact-row:last-child {
-  border-bottom: none;
-  padding-bottom: var(--sp-2);
+.license-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 4px;
+  row-gap: 2px;
 }
 
-.fact-row span {
-  color: var(--text-3);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.7rem;
+.license-token {
+  white-space: nowrap;
 }
 
-.fact-row strong {
-  color: var(--text-1);
-  font-weight: 600;
-  text-align: end;
+.license-sep {
+  color: var(--site-ink-3);
 }
 
-.about-points {
+.about-right {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-4);
+  gap: var(--sp-6);
 }
 
-.about-point {
+.points-list {
   display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.point-row {
+  display: flex;
+  align-items: flex-start;
   gap: var(--sp-4);
-  padding: var(--sp-5);
+  padding: var(--sp-4) var(--sp-5);
   border-radius: var(--r-lg);
-  background: oklch(0.14 0.035 265 / 0.75);
-  border: 1px solid var(--border);
-  transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med) var(--ease-out);
+  background: var(--site-glass);
+  border: 1px solid var(--site-border);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
 
-.about-point:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
+.point-row:hover {
+  border-color: var(--spotlight-border);
+  transform: translateY(-1px);
 }
 
-.about-point-icon {
+.point-icon {
   display: grid;
   place-items: center;
   width: 36px;
   height: 36px;
   flex: none;
   border-radius: var(--r-sm);
-  color: #c7d5ff;
-  background: rgb(91 127 229 / 0.15);
-  border: 1px solid rgb(91 127 229 / 0.26);
+  color: var(--accent-soft-foreground);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--site-cobalt) 26%, transparent);
 }
 
-.about-point-title {
+.point-title {
   font-size: var(--fs-body);
   font-weight: 600;
-  color: var(--text-1);
+  color: var(--site-ink);
 }
 
-.about-point-desc {
+.point-desc {
   margin-top: 4px;
   font-size: var(--fs-sm);
   line-height: 1.6;
-  color: var(--text-2);
+  color: var(--site-ink-2);
 }
 
-@media (max-width: 860px) {
+.faq-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.faq-heading {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--site-ink);
+}
+
+.faq-collapse {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border-color: var(--site-border);
+  background: var(--site-glass);
+}
+
+.faq-answer {
+  font-size: var(--fs-sm);
+  line-height: 1.68;
+  color: var(--site-ink-2);
+}
+
+@media (max-width: 920px) {
   .about-grid {
     grid-template-columns: 1fr;
     gap: var(--sp-6);

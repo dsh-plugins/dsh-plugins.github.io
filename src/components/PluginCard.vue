@@ -1,332 +1,476 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch, type Component } from 'vue'
+import { Button, Card, Tag, useToast } from '@dsh-plugin/dsh-ui-components-vue'
+import {
+  IconBranch,
+  IconBulb,
+  IconCheck,
+  IconCode,
+  IconDashboard,
+  IconEdit,
+  IconExclamationCircle,
+  IconEye,
+  IconGithub,
+  IconLaunch,
+  IconLayers,
+  IconLayout,
+  IconLink,
+  IconLock,
+  IconPalette,
+  IconPlus,
+  IconRobot,
+  IconSafe,
+  IconSettings,
+  IconStorage,
+  IconSun,
+  IconSwap,
+  IconSync,
+  IconThunderbolt,
+  IconTool,
+} from '@dsh-plugin/dsh-ui-components-vue/icons'
+import { buildInstallCmd, type CatalogPlugin } from '../api/plugins'
+import { onSpotlightLeave, onSpotlightMove } from '../composables/useSpotlight'
+import { useUiOverlays } from '../composables/useUiOverlays'
+import type { FlagshipPlugin } from '../data/plugins'
 import { useI18n } from '../i18n'
-import type { PluginMeta } from '../data/plugins'
-import IconGlyph from './ui/IconGlyph.vue'
+import CopyButton from './ui/CopyButton.vue'
 
-const props = defineProps<{ plugin: PluginMeta }>()
-const { t, d } = useI18n()
+const props = defineProps<{
+  plugin: FlagshipPlugin
+  catalogItem?: CatalogPlugin
+}>()
 
-const dict = computed(() => (d.value.plugins as Record<string, any>)[props.plugin.id])
+const { d, lang, t } = useI18n()
+const { openPluginById } = useUiOverlays()
+const toast = useToast()
 
-/** Per-plugin card icon name (falls back to the plugin name for the icon). */
-const iconName = computed<string>(() => {
-  const map: Record<string, string> = {
-    auxiliary: 'stack',
-    loader: 'box',
-    approve: 'shield',
-    review: 'chevron',
-    sidebar: 'layout',
-    buddy: 'robot',
-    stable: 'hash',
-  }
-  return map[props.plugin.id] ?? 'plug'
+const iconFailed = ref(false)
+const inspecting = ref(false)
+
+watch(
+  () => props.plugin.pkgId,
+  () => {
+    iconFailed.value = false
+  },
+)
+
+const featureIcons: Record<string, Component> = {
+  layers: IconLayers,
+  safe: IconSafe,
+  code: IconCode,
+  settings: IconSettings,
+  eye: IconEye,
+  swap: IconSwap,
+  storage: IconStorage,
+  palette: IconPalette,
+  link: IconLink,
+  tool: IconTool,
+  dashboard: IconDashboard,
+  check: IconCheck,
+  plus: IconPlus,
+  bulb: IconBulb,
+  sync: IconSync,
+  robot: IconRobot,
+  sun: IconSun,
+  thunder: IconThunderbolt,
+  branch: IconBranch,
+  layout: IconLayout,
+  warning: IconExclamationCircle,
+  edit: IconEdit,
+  lock: IconLock,
+}
+
+const copy = computed(() => d.value.plugins[props.plugin.id])
+
+const displayVersion = computed(() => {
+  return props.catalogItem?.latestVersion || props.plugin.fallbackVersion
 })
 
-const chipClass = computed<string>(() => `chip--${props.plugin.theme}`)
+const shortDisplayVersion = computed(() => {
+  return displayVersion.value.replace(/(-[a-z]+)\.\d+$/i, '$1')
+})
+
+const installCommand = computed(() => buildInstallCmd(props.plugin.pkgId))
+
+const monogram = computed(() => {
+  const clean = props.plugin.name.replace(/^dsh-/, '')
+  return (clean.slice(0, 2) || 'DS').toUpperCase()
+})
+
+const accentTagColor = computed(() => {
+  switch (props.plugin.accent) {
+    case 'cyan':
+      return 'cyan'
+    case 'emerald':
+      return 'green'
+    case 'amber':
+      return 'orange'
+    default:
+      return 'arcoblue'
+  }
+})
+
+async function handleInspect(): Promise<void> {
+  inspecting.value = true
+  try {
+    const opened = await openPluginById(props.plugin.pkgId)
+    if (!opened) {
+      toast.info(
+        lang.value === 'zh'
+          ? '该插件尚未收录进静态市场索引，请直接前往 GitHub 仓库查看。'
+          : 'Not yet indexed in the static market feed — open the GitHub repository for details.',
+      )
+    }
+  } finally {
+    inspecting.value = false
+  }
+}
 </script>
 
 <template>
-  <article
-    class="plugin-card"
-    :class="`plugin-card--${plugin.theme}`"
+  <Card
+    variant="glass"
+    tight
+    class="spotlight-surface stage-card"
+    :class="`accent--${plugin.accent}`"
+    @mousemove="onSpotlightMove"
+    @mouseleave="onSpotlightLeave"
   >
-    <header class="plugin-head">
-      <div class="plugin-icon" :class="`plugin-icon--${plugin.theme}`">
-        <IconGlyph :name="iconName" :size="22" :stroke="1.8" />
-      </div>
-      <div class="plugin-id">
-        <h3 class="plugin-name">
-          <span class="plugin-name__mono">{{ plugin.name }}</span>
-        </h3>
-        <p class="plugin-meta">
-          <span class="chip" :class="chipClass">
-            {{ plugin.language }}
+    <div class="stage-head">
+      <div class="stage-identity">
+        <div class="stage-icon-box">
+          <img
+            v-if="catalogItem?.icon && !iconFailed"
+            :src="catalogItem.icon"
+            :alt="copy.name"
+            class="stage-icon-img"
+            loading="lazy"
+            @error="iconFailed = true"
+          />
+          <span v-else class="stage-monogram" :class="`mono--${plugin.accent}`">
+            {{ monogram }}
           </span>
-          <span class="chip">{{ plugin.license }}</span>
-          <span class="chip chip--dot">{{ t('plugins.version') }}{{ plugin.version }}</span>
-        </p>
+        </div>
+        <div class="stage-title-wrap">
+          <h3 class="stage-name">{{ copy.name }}</h3>
+          <code class="stage-pkg">{{ plugin.pkgId }}</code>
+        </div>
       </div>
-      <div class="plugin-links">
-        <a class="icon-link" :href="plugin.repo" target="_blank" rel="noopener" :aria-label="`${plugin.name} — ${t('plugins.viewRepo')}`">
-          <IconGlyph name="github" :size="17" :stroke="1.8" />
-        </a>
-        <a class="icon-link" :href="plugin.npm" target="_blank" rel="noopener" :aria-label="`${plugin.name} — npm`">
-          <IconGlyph name="npm" :size="17" :stroke="1.8" />
-        </a>
+
+      <div class="stage-tags">
+        <Tag
+          size="small"
+          :color="accentTagColor"
+          class="mono-tag"
+          :title="`${t('plugins.version')}${displayVersion}`"
+        >
+          {{ t('plugins.version') }}{{ shortDisplayVersion }}
+        </Tag>
+        <Tag size="small" class="mono-tag">{{ plugin.license }}</Tag>
+        <Tag size="small" class="mono-tag">{{ plugin.language }}</Tag>
+        <Tag v-if="catalogItem?.dshEngine" size="small" color="cyan" class="mono-tag">
+          DSH {{ catalogItem.dshEngine }}
+        </Tag>
       </div>
-    </header>
+    </div>
 
-    <p class="plugin-tagline">{{ dict.tagline }}</p>
-    <p class="plugin-desc">{{ dict.desc }}</p>
+    <p class="stage-tagline">{{ copy.tagline }}</p>
+    <p class="stage-desc">{{ copy.desc }}</p>
 
-    <div class="plugin-features">
-      <div v-for="f in dict.features" :key="f.title" class="plugin-feature">
-        <span class="plugin-feature-icon" :class="`plugin-feature-icon--${plugin.theme}`">
-          <IconGlyph :name="f.icon" :size="14" :stroke="1.8" />
+    <div class="feature-matrix">
+      <div v-for="feat in copy.features" :key="feat.title" class="matrix-cell">
+        <span class="matrix-icon" :class="`mono--${plugin.accent}`" aria-hidden="true">
+          <component :is="featureIcons[feat.icon] ?? IconCode" :size="16" />
         </span>
-        <div class="plugin-feature-text">
-          <strong>{{ f.title }}</strong>
-          <span>{{ f.desc }}</span>
+        <div class="matrix-copy">
+          <h4 class="matrix-title">{{ feat.title }}</h4>
+          <p class="matrix-desc">{{ feat.desc }}</p>
         </div>
       </div>
     </div>
 
-    <footer class="plugin-foot">
-      <a class="btn btn--ghost btn--sm" :href="plugin.repo" target="_blank" rel="noopener">
+    <div class="install-bar">
+      <code class="install-cmd">
+        <span class="install-prompt" aria-hidden="true">$</span>
+        {{ installCommand }}
+      </code>
+      <span class="install-copy">
+        <CopyButton :text="installCommand" size="sm" variant="secondary" />
+      </span>
+    </div>
+
+    <div class="stage-actions">
+      <Button variant="primary" size="md" :loading="inspecting" @click="handleInspect">
+        <template #icon>
+          <IconLayers :size="15" />
+        </template>
+        {{ lang === 'zh' ? '查看完整版本' : 'Full Version History' }}
+      </Button>
+      <Button
+        variant="secondary"
+        size="md"
+        :href="plugin.repo"
+        target="_blank"
+        rel="noopener"
+      >
+        <template #icon>
+          <IconGithub :size="15" />
+        </template>
         {{ t('plugins.viewRepo') }}
-        <IconGlyph name="external" :size="13" :stroke="2" class="btn-icon" />
-      </a>
-      <a class="btn btn--ghost btn--sm" :href="plugin.npm" target="_blank" rel="noopener">
-        <IconGlyph name="npm" :size="14" :stroke="2" class="btn-icon" />
-        npm
-      </a>
-    </footer>
-  </article>
+      </Button>
+      <Button
+        variant="outline"
+        size="md"
+        :href="plugin.npm"
+        target="_blank"
+        rel="noopener"
+      >
+        <template #icon>
+          <IconLaunch :size="14" />
+        </template>
+        {{ t('plugins.viewNpm') }}
+      </Button>
+    </div>
+  </Card>
 </template>
 
 <style scoped>
-.plugin-card {
-  position: relative;
+.stage-card {
+  height: 100%;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: var(--r-xl);
+}
+
+.stage-card :deep(.arco-card-body) {
   display: flex;
   flex-direction: column;
+  gap: var(--sp-5);
   padding: var(--sp-6);
-  border-radius: var(--r-xl);
-  background: linear-gradient(180deg, oklch(0.16 0.04 265 / 0.85), oklch(0.12 0.03 265 / 0.9));
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-  transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out);
-}
-
-.plugin-card::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 220px;
-  pointer-events: none;
-}
-
-.plugin-card--brand::before {
-  background: radial-gradient(60% 100% at 85% 0%, rgb(91 127 229 / 0.16), transparent 70%);
-}
-
-.plugin-card--cyan::before {
-  background: radial-gradient(60% 100% at 85% 0%, rgb(34 211 238 / 0.12), transparent 70%);
-}
-
-.plugin-card--violet::before {
-  background: radial-gradient(60% 100% at 85% 0%, rgb(139 92 246 / 0.14), transparent 70%);
-}
-
-.plugin-card--emerald::before {
-  background: radial-gradient(60% 100% at 85% 0%, rgb(52 211 153 / 0.12), transparent 70%);
-}
-
-.plugin-card--amber::before {
-  background: radial-gradient(60% 100% at 85% 0%, rgb(251 191 36 / 0.12), transparent 70%);
-}
-
-.plugin-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-float);
-}
-
-.plugin-head {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sp-4);
-}
-
-.plugin-icon {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: var(--r-md);
-  flex: none;
-}
-
-.plugin-icon--brand {
-  color: #c7d5ff;
-  background: rgb(91 127 229 / 0.16);
-  border: 1px solid rgb(91 127 229 / 0.3);
-}
-
-.plugin-icon--cyan {
-  color: #b9f2ff;
-  background: rgb(34 211 238 / 0.12);
-  border: 1px solid rgb(34 211 238 / 0.28);
-}
-
-.plugin-icon--violet {
-  color: #e2d4ff;
-  background: rgb(139 92 246 / 0.14);
-  border: 1px solid rgb(139 92 246 / 0.3);
-}
-
-.plugin-icon--emerald {
-  color: #b9f6dd;
-  background: rgb(52 211 153 / 0.13);
-  border: 1px solid rgb(52 211 153 / 0.28);
-}
-
-.plugin-icon--amber {
-  color: #ffe3b3;
-  background: rgb(251 191 36 / 0.13);
-  border: 1px solid rgb(251 191 36 / 0.28);
-}
-
-.plugin-id {
+  height: 100%;
   min-width: 0;
 }
 
-.plugin-name {
-  font-size: var(--fs-h3);
+.stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.stage-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.stage-icon-box {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--site-border);
+  background: var(--surface-secondary);
+  display: grid;
+  place-items: center;
+}
+
+.stage-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stage-monogram {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
   font-weight: 700;
 }
 
-.plugin-name__mono {
-  font-family: var(--font-mono);
-  font-size: 1.1em;
-  letter-spacing: -0.02em;
+.mono--cobalt {
+  color: var(--accent-soft-foreground);
+  background: var(--accent-soft);
 }
 
-.plugin-meta {
+.mono--cyan {
+  color: var(--site-cyan);
+  background: color-mix(in srgb, var(--site-cyan) 14%, transparent);
+}
+
+.mono--emerald {
+  color: var(--success-soft-foreground);
+  background: var(--success-soft);
+}
+
+.mono--amber {
+  color: var(--warning-soft-foreground);
+  background: var(--warning-soft);
+}
+
+.stage-title-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.stage-name {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  color: var(--site-ink);
+  overflow-wrap: anywhere;
+}
+
+.stage-pkg {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-xs);
+  color: var(--site-ink-3);
+  overflow-wrap: anywhere;
+}
+
+.stage-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: var(--sp-3);
+  min-width: 0;
+  max-width: 100%;
 }
 
-.plugin-links {
-  display: flex;
-  gap: 4px;
-  margin-inline-start: auto;
+.mono-tag {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  max-width: 100%;
 }
 
-.icon-link {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--r-sm);
-  color: var(--text-3);
-  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+.stage-tagline {
+  font-size: calc(var(--fs-body) + 0.04rem);
+  font-weight: 500;
+  color: var(--site-ink);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
-.icon-link:hover {
-  color: var(--text-1);
-  background: oklch(0.3 0.05 265 / 0.5);
-}
-
-.icon-link:active {
-  transform: scale(0.92);
-}
-
-.plugin-tagline {
-  position: relative;
-  margin-top: var(--sp-5);
-  font-size: calc(var(--fs-body) + 2px);
-  font-weight: 600;
-  color: var(--text-1);
-  line-height: 1.5;
-}
-
-.plugin-desc {
-  position: relative;
-  margin-top: var(--sp-3);
-  color: var(--text-2);
+.stage-desc {
+  margin-top: calc(var(--sp-2) * -1);
   font-size: var(--fs-sm);
-  line-height: 1.65;
+  color: var(--site-ink-2);
+  line-height: 1.68;
+  overflow-wrap: anywhere;
 }
 
-.plugin-features {
-  position: relative;
+.feature-matrix {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--sp-3);
-  margin-top: var(--sp-5);
-}
-
-.plugin-feature {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  padding: var(--sp-3);
-  border-radius: var(--r-md);
-  background: oklch(0.2 0.04 265 / 0.5);
-  border: 1px solid var(--border);
-}
-
-.plugin-feature-icon {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--r-xs);
-  flex: none;
-  margin-top: 1px;
-}
-
-.plugin-feature-icon--brand {
-  color: #aebfff;
-  background: rgb(91 127 229 / 0.16);
-}
-
-.plugin-feature-icon--cyan {
-  color: #9fecfb;
-  background: rgb(34 211 238 / 0.14);
-}
-
-.plugin-feature-icon--violet {
-  color: #d6c5ff;
-  background: rgb(139 92 246 / 0.16);
-}
-
-.plugin-feature-icon--emerald {
-  color: #9ff0cd;
-  background: rgb(52 211 153 / 0.15);
-}
-
-.plugin-feature-icon--amber {
-  color: #ffd893;
-  background: rgb(251 191 36 / 0.15);
-}
-
-.plugin-feature-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
   min-width: 0;
 }
 
-.plugin-feature-text strong {
+.matrix-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--surface-secondary) 72%, transparent);
+  border: 1px solid var(--site-border);
+  min-width: 0;
+}
+
+.matrix-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.matrix-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  flex: none;
+}
+
+.matrix-title {
+  font-family: var(--font-sans);
   font-size: var(--fs-sm);
   font-weight: 600;
-  color: var(--text-1);
+  color: var(--site-ink);
+  overflow-wrap: anywhere;
 }
 
-.plugin-feature-text span {
+.matrix-desc {
+  margin-top: 3px;
   font-size: var(--fs-xs);
-  line-height: 1.5;
-  color: var(--text-3);
+  line-height: 1.55;
+  color: var(--site-ink-2);
+  overflow-wrap: anywhere;
 }
 
-.plugin-foot {
-  position: relative;
+.install-bar {
   display: flex;
-  gap: var(--sp-2);
-  margin-top: var(--sp-6);
-  padding-top: var(--sp-4);
-  border-top: 1px solid var(--border);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 10px 12px 10px 14px;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--site-bg-2) 86%, transparent);
+  border: 1px solid var(--site-border);
+  min-width: 0;
+  max-width: 100%;
 }
 
-@media (max-width: 520px) {
-  .plugin-features {
+.install-cmd {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-size: var(--fs-xs);
+  color: var(--site-ink);
+}
+
+.install-copy {
+  flex: 0 0 auto;
+}
+
+.install-prompt {
+  color: var(--site-cyan);
+  margin-inline-end: 8px;
+  user-select: none;
+}
+
+.stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: auto;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .stage-card :deep(.arco-card-body) {
+    padding: var(--sp-5) var(--sp-4);
+  }
+
+  .feature-matrix {
     grid-template-columns: 1fr;
+  }
+
+  .install-cmd {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .stage-actions {
+    gap: var(--sp-2);
   }
 }
 </style>

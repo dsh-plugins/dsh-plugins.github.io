@@ -1,23 +1,91 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue'
+import {
+  Alert,
+  Card,
+  Option,
+  Radio,
+  RadioGroup,
+  Select,
+  Step,
+  Steps,
+  TabPane,
+  Tabs,
+} from '@dsh-plugin/dsh-ui-components-vue'
+import { IconCodeSquare, IconRobot } from '@dsh-plugin/dsh-ui-components-vue/icons'
+import { buildAgentPrompt, buildInstallCmd, pickCatalogTitle } from '../api/plugins'
+import { useCatalog } from '../composables/useCatalog'
+import { onSpotlightLeave, onSpotlightMove } from '../composables/useSpotlight'
+import { flagshipPlugins } from '../data/plugins'
 import { useI18n } from '../i18n'
-import { plugins, type PluginId } from '../data/plugins'
-import IconGlyph from './ui/IconGlyph.vue'
 import CopyButton from './ui/CopyButton.vue'
 import Reveal from './ui/Reveal.vue'
 
-const { t, d } = useI18n()
+const { d, lang, t } = useI18n()
+const { plugins } = useCatalog()
 
-/** The exact prompt a user pastes to their DSH agent (from each README). */
-function agentPrompt(id: PluginId): string {
-  const pkg = plugins.find((p) => p.id === id)!
-  return [
-    `Install the ${pkg.name} plugin into the profile I specify (or ask me if I didn't name one). The npm package name is \`${pkg.name}\`; use the GitHub source \`github:dsh-plugins/${pkg.name}\`, or \`file:<path>\` for local development.`,
-    '',
-    'Steps:',
-    `1. Add the plugin dependency: \`dsh plugin --profile <PROFILE> add ${pkg.name}\` (or the equivalent plugin-manager command for my profile).`,
-    '2. Verify the plugin resolves and holds a built `lib/` directory (at least `lib/index.js` and `lib/client.js`). If the build artifacts are missing, run `npm run build` in the plugin directory and re-add.',
-    '3. Do not start the profile — install and verify only, then report what you changed.',
-  ].join('\n')
+const selectedId = ref<string>(flagshipPlugins[0]?.pkgId ?? '@dsh-plugin/dsh-loader')
+const activeTab = ref<'cli' | 'agent'>('cli')
+const profileMode = ref<'none' | 'default' | 'web'>('default')
+const activeStep = ref(1)
+
+const selectOptions = computed(() => {
+  const seen = new Set<string>()
+  const list: { value: string; label: string }[] = []
+
+  for (const item of plugins.value) {
+    seen.add(item.id)
+    const title = pickCatalogTitle(item, lang.value)
+    list.push({
+      value: item.id,
+      label: title === item.shortName ? item.id : `${title} (${item.id})`,
+    })
+  }
+
+  for (const fp of flagshipPlugins) {
+    if (!seen.has(fp.pkgId)) {
+      list.unshift({
+        value: fp.pkgId,
+        label: `${fp.name} (${fp.pkgId})`,
+      })
+    }
+  }
+
+  return list
+})
+
+const selectedTitle = computed(() => {
+  const fromCatalog = plugins.value.find((p) => p.id === selectedId.value)
+  if (fromCatalog) return pickCatalogTitle(fromCatalog, lang.value)
+  const fromFlagship = flagshipPlugins.find((p) => p.pkgId === selectedId.value)
+  return fromFlagship?.name ?? selectedId.value
+})
+
+const effectiveProfile = computed(() => (profileMode.value === 'none' ? '' : profileMode.value))
+const cliCommand = computed(() => buildInstallCmd(selectedId.value, effectiveProfile.value))
+const agentPrompt = computed(() => buildAgentPrompt(selectedId.value, selectedTitle.value))
+
+function selectPlugin(id: string): void {
+  selectedId.value = id
+  activeStep.value = 2
+}
+
+function onSelectChange(val: unknown): void {
+  if (typeof val === 'string' && val) {
+    selectPlugin(val)
+  }
+}
+
+function onProfileChange(val: string | number | boolean): void {
+  profileMode.value = val as 'none' | 'default' | 'web'
+}
+
+function onTabChange(key: string | number): void {
+  activeTab.value = key === 'agent' ? 'agent' : 'cli'
+}
+
+function markCopied(): void {
+  activeStep.value = 3
 }
 </script>
 
@@ -33,36 +101,111 @@ function agentPrompt(id: PluginId): string {
       </Reveal>
 
       <div class="install-grid">
-        <div class="install-codes">
-          <Reveal v-for="(p, i) in plugins" :key="p.id" :delay="i * 110">
-            <div class="code-card">
-              <div class="code-head">
-                <span class="code-name">
-                  <IconGlyph name="box" :size="15" :stroke="1.8" />
-                  {{ p.name }}
-                </span>
-                <span class="code-ver">{{ t('plugins.version') }}{{ p.version }}</span>
-                <CopyButton class="code-copy" :text="agentPrompt(p.id)" />
-              </div>
-              <pre class="code-body"><code><span class="code-dim"># </span>{{ p.installCmd }}</code></pre>
+        <Reveal :delay="80">
+          <Card
+            variant="glass"
+            tight
+            class="spotlight-surface workbench-card"
+            @mousemove="onSpotlightMove"
+            @mouseleave="onSpotlightLeave"
+          >
+            <div class="field-group">
+              <label class="field-label" for="install-plugin-select">
+                {{ lang === 'zh' ? '选择插件（支持搜索全部目录）' : 'Select plugin (search full catalog)' }}
+              </label>
+              <Select
+                id="install-plugin-select"
+                :model-value="selectedId"
+                allow-search
+                class="plugin-select"
+                @change="onSelectChange"
+              >
+                <Option
+                  v-for="opt in selectOptions"
+                  :key="opt.value"
+                  :value="opt.value"
+                  :label="opt.label"
+                />
+              </Select>
             </div>
-          </Reveal>
-        </div>
 
-        <Reveal :delay="160">
-          <ol class="steps">
-            <li v-for="(s, i) in d.install.steps" :key="i" class="step">
-              <span class="step-num">{{ i + 1 }}</span>
-              <div class="step-text">
-                <strong>{{ s.title }}</strong>
-                <span>{{ s.desc }}</span>
-              </div>
-            </li>
-          </ol>
-          <p class="install-note">
-            <IconGlyph name="sparkle" :size="14" :stroke="1.8" />
-            {{ t('install.note') }}
-          </p>
+            <div class="quick-chips">
+              <button
+                v-for="fp in flagshipPlugins"
+                :key="fp.id"
+                type="button"
+                class="quick-chip"
+                :class="{ 'is-active': selectedId === fp.pkgId }"
+                @click="selectPlugin(fp.pkgId)"
+              >
+                {{ fp.name }}
+              </button>
+            </div>
+
+            <div class="profile-row">
+              <span class="field-label">{{ t('install.profileLabel') }}</span>
+              <RadioGroup
+                :model-value="profileMode"
+                type="button"
+                size="small"
+                @update:model-value="onProfileChange"
+              >
+                <Radio value="default">default</Radio>
+                <Radio value="web">web</Radio>
+                <Radio value="none">{{ lang === 'zh' ? '不指定' : 'omit' }}</Radio>
+              </RadioGroup>
+            </div>
+
+            <Tabs :active-key="activeTab" size="small" class="output-tabs" @change="onTabChange">
+              <TabPane key="cli">
+                <template #title>
+                  <span class="tab-label">
+                    <IconCodeSquare :size="14" />
+                    {{ t('install.tabCli') }}
+                  </span>
+                </template>
+                <div class="output-box">
+                  <pre class="output-code"><code><span class="prompt">$</span> {{ cliCommand }}</code></pre>
+                  <div class="output-actions">
+                    <CopyButton :text="cliCommand" variant="primary" size="sm" @click="markCopied" />
+                  </div>
+                </div>
+              </TabPane>
+
+              <TabPane key="agent">
+                <template #title>
+                  <span class="tab-label">
+                    <IconRobot :size="14" />
+                    {{ t('install.tabAgent') }}
+                  </span>
+                </template>
+                <div class="output-box output-box--prompt">
+                  <pre class="output-code output-code--wrap"><code>{{ agentPrompt }}</code></pre>
+                  <div class="output-actions">
+                    <CopyButton :text="agentPrompt" variant="primary" size="sm" @click="markCopied" />
+                  </div>
+                </div>
+              </TabPane>
+            </Tabs>
+
+            <Alert type="info" class="install-note">
+              {{ t('install.note') }}
+            </Alert>
+          </Card>
+        </Reveal>
+
+        <Reveal :delay="140">
+          <div class="steps-panel">
+            <Steps :current="activeStep" direction="vertical" class="install-steps">
+              <Step
+                v-for="(step, idx) in d.install.steps"
+                :key="step.title"
+                :title="step.title"
+                :description="step.desc"
+                @click="activeStep = idx + 1"
+              />
+            </Steps>
+          </div>
         </Reveal>
       </div>
     </div>
@@ -71,153 +214,158 @@ function agentPrompt(id: PluginId): string {
 
 <style scoped>
 .install {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--site-border);
 }
 
 .install-grid {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: var(--sp-7);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: var(--sp-6);
   align-items: start;
 }
 
-.install-codes {
+.workbench-card {
+  border-radius: var(--r-xl);
+}
+
+.workbench-card :deep(.arco-card-body) {
   display: flex;
   flex-direction: column;
   gap: var(--sp-4);
+  padding: var(--sp-6);
 }
 
-.code-card {
-  border-radius: var(--r-lg);
-  background: oklch(0.13 0.035 265 / 0.9);
-  border: 1px solid var(--border);
-  overflow: hidden;
-  box-shadow: var(--shadow-card);
-}
-
-.code-head {
+.field-group {
   display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  padding: 10px 14px;
-  background: oklch(0.17 0.04 265 / 0.85);
-  border-bottom: 1px solid var(--border);
+  flex-direction: column;
+  gap: 8px;
 }
 
-.code-name {
+.field-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--site-ink-3);
+  letter-spacing: 0.04em;
+}
+
+.plugin-select {
+  width: 100%;
+}
+
+.quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quick-chip {
+  padding: 5px 10px;
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--site-ink-2);
+  background: var(--surface-secondary);
+  border: 1px solid var(--site-border);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.quick-chip:hover {
+  color: var(--site-ink);
+  border-color: var(--site-border-strong);
+}
+
+.quick-chip.is-active {
+  color: var(--accent-soft-foreground);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--site-cobalt) 42%, transparent);
+}
+
+.profile-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.tab-label {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--text-1);
+  gap: 6px;
 }
 
-.code-name :deep(svg) {
-  color: var(--brand-3);
+.output-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--site-bg-2) 90%, transparent);
+  border: 1px solid var(--site-border);
 }
 
-.code-ver {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--text-3);
-}
-
-.code-copy {
-  margin-inline-start: auto;
-}
-
-.code-body {
+.output-code {
   margin: 0;
-  padding: var(--sp-5);
-  font-family: var(--font-mono);
-  font-size: var(--fs-code);
-  line-height: 1.7;
-  color: var(--text-1);
   overflow-x: auto;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  font-size: var(--fs-xs);
+  line-height: 1.65;
+  color: var(--site-ink);
 }
 
-.code-dim {
-  color: var(--text-3);
+.output-code--wrap {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.prompt {
+  color: var(--site-cyan);
   user-select: none;
 }
 
-/* steps */
-.steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.output-actions {
   display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-}
-
-.step {
-  display: flex;
-  gap: var(--sp-4);
-  align-items: flex-start;
-}
-
-.step-num {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  flex: none;
-  border-radius: var(--r-full);
-  font-family: var(--font-mono);
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  color: #c7d5ff;
-  background: rgb(91 127 229 / 0.16);
-  border: 1px solid rgb(91 127 229 / 0.32);
-}
-
-.step-text {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-top: 2px;
-}
-
-.step-text strong {
-  font-size: var(--fs-body);
-  font-weight: 600;
-  color: var(--text-1);
-}
-
-.step-text span {
-  font-size: var(--fs-sm);
-  color: var(--text-2);
-  line-height: 1.6;
+  justify-content: flex-end;
 }
 
 .install-note {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  margin-top: var(--sp-6);
-  padding: var(--sp-4);
   border-radius: var(--r-md);
-  font-size: var(--fs-sm);
-  line-height: 1.65;
-  color: var(--text-2);
-  background: oklch(0.13 0.03 265 / 0.6);
-  border: 1px solid var(--border);
 }
 
-.install-note :deep(svg) {
-  flex: none;
-  margin-top: 2px;
-  color: var(--warn);
+.steps-panel {
+  padding: var(--sp-6);
+  border-radius: var(--r-xl);
+  background: color-mix(in srgb, var(--site-glass) 72%, transparent);
+  border: 1px solid var(--site-border);
 }
 
-@media (max-width: 900px) {
+.install-steps :deep(.arco-steps-item) {
+  cursor: pointer;
+}
+
+.install-steps :deep(.arco-steps-item-title) {
+  color: var(--site-ink);
+  font-weight: 600;
+}
+
+.install-steps :deep(.arco-steps-item-description) {
+  color: var(--site-ink-2);
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+@media (max-width: 920px) {
   .install-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .workbench-card :deep(.arco-card-body),
+  .steps-panel {
+    padding: var(--sp-4);
   }
 }
 </style>

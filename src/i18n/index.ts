@@ -1,9 +1,9 @@
 import { computed, ref, watchEffect } from 'vue'
-import { zh } from './zh'
+import { zh, type Dict } from './zh'
 import { en } from './en'
 
 export type Lang = 'zh' | 'en'
-export type Dict = typeof zh
+export type { Dict }
 
 export const messages: Record<Lang, Dict> = { zh, en }
 
@@ -14,38 +14,62 @@ function detect(): Lang {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved === 'zh' || saved === 'en') return saved
   } catch {
-    /* SSR / privacy mode — fall through */
+    /* privacy mode / SSR fallback */
   }
-  return navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en'
+  if (typeof navigator !== 'undefined') {
+    return navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en'
+  }
+  return 'zh'
 }
 
-const lang = ref<Lang>(detect())
+const langRef = ref<Lang>(detect())
+let watcherBound = false
 
-/** Deep get with dot path, e.g. t('plugins.title') */
 function lookup(dict: Dict, path: string): string {
-  return path.split('.').reduce<unknown>((acc, key) => {
-    if (acc && typeof acc === 'object') return (acc as Record<string, unknown>)[key]
+  const result = path.split('.').reduce<unknown>((acc, key) => {
+    if (acc && typeof acc === 'object') {
+      return (acc as Record<string, unknown>)[key]
+    }
     return undefined
-  }, dict) as string
+  }, dict)
+  return typeof result === 'string' ? result : path
+}
+
+export const lang = computed<Lang>(() => langRef.value)
+export const d = computed<Dict>(() => messages[langRef.value])
+
+export function t(path: string): string {
+  return lookup(d.value, path)
+}
+
+export function setLang(next: Lang): void {
+  langRef.value = next
+  try {
+    localStorage.setItem(STORAGE_KEY, next)
+  } catch {
+    /* ignore */
+  }
+}
+
+export function toggle(): void {
+  setLang(langRef.value === 'zh' ? 'en' : 'zh')
+}
+
+const PAGE_TITLES: Record<Lang, string> = {
+  zh: 'dsh-plugins — DeepSeek Harness 开源插件生态',
+  en: 'dsh-plugins — Open-Source Plugins for DeepSeek Harness',
 }
 
 export function useI18n() {
-  const d = computed(() => messages[lang.value])
-
-  const t = (path: string): string => lookup(d.value, path)
-
-  watchEffect(() => {
-    document.documentElement.lang = lang.value === 'zh' ? 'zh-CN' : 'en'
-  })
-
-  const toggle = () => {
-    lang.value = lang.value === 'zh' ? 'en' : 'zh'
-    try {
-      localStorage.setItem(STORAGE_KEY, lang.value)
-    } catch {
-      /* ignore */
-    }
+  if (!watcherBound) {
+    watcherBound = true
+    watchEffect(() => {
+      if (typeof document !== 'undefined') {
+        document.documentElement.lang = langRef.value === 'zh' ? 'zh-CN' : 'en'
+        document.title = PAGE_TITLES[langRef.value]
+      }
+    })
   }
 
-  return { lang: computed(() => lang.value), d, t, toggle }
+  return { lang, d, t, toggle, setLang }
 }

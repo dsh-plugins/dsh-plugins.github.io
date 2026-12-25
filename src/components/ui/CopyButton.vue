@@ -1,76 +1,142 @@
 <script setup lang="ts">
-/** Copy-to-clipboard button with visual feedback. */
-import { onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
+import { Button, Tooltip, useToast } from '@dsh-plugin/dsh-ui-components-vue'
+import { IconCheck, IconCopy } from '@dsh-plugin/dsh-ui-components-vue/icons'
 import { useI18n } from '../../i18n'
-import IconGlyph from './IconGlyph.vue'
 
-const props = defineProps<{
-  text: string
-  label?: string
-}>()
+const props = withDefaults(
+  defineProps<{
+    text: string
+    label?: string
+    copiedLabel?: string
+    variant?: 'primary' | 'secondary' | 'tertiary' | 'outline' | 'ghost'
+    size?: 'sm' | 'md' | 'lg'
+    iconOnly?: boolean
+    toastMessage?: string
+  }>(),
+  {
+    variant: 'secondary',
+    size: 'sm',
+    iconOnly: false,
+  },
+)
 
-const { t } = useI18n()
+const { d } = useI18n()
+const toast = useToast()
 const copied = ref(false)
-let timer: number | undefined
+let resetTimer: number | undefined
+
+const activeLabel = computed(() => props.label ?? d.value.install.copy)
+const activeCopiedLabel = computed(() => props.copiedLabel ?? d.value.install.copied)
+const currentLabel = computed(() => (
+  copied.value ? activeCopiedLabel.value : activeLabel.value
+))
+
+function fallbackCopy(value: string): boolean {
+  const area = document.createElement('textarea')
+  area.value = value
+  area.setAttribute('readonly', '')
+  area.style.position = 'fixed'
+  area.style.left = '-9999px'
+  area.style.opacity = '0'
+  document.body.appendChild(area)
+  area.select()
+  let ok = false
+  try {
+    ok = document.execCommand('copy')
+  } finally {
+    document.body.removeChild(area)
+  }
+  return ok
+}
 
 async function copy() {
   const value = props.text
+  if (!value) return
+  let ok = false
   try {
-    await navigator.clipboard.writeText(value)
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(value)
+      ok = true
+    } else {
+      ok = fallbackCopy(value)
+    }
   } catch {
-    // Fallback for older browsers / non-secure contexts
-    const ta = document.createElement('textarea')
-    ta.value = value
-    ta.style.position = 'fixed'
-    ta.style.opacity = '0'
-    document.body.appendChild(ta)
-    ta.select()
-    document.execCommand('copy')
-    document.body.removeChild(ta)
+    ok = fallbackCopy(value)
   }
+  if (!ok) return
+
   copied.value = true
-  window.clearTimeout(timer)
-  timer = window.setTimeout(() => (copied.value = false), 2000)
+  toast.success({
+    content: props.toastMessage ?? activeCopiedLabel.value,
+    duration: 2000,
+  })
+  window.clearTimeout(resetTimer)
+  resetTimer = window.setTimeout(() => {
+    copied.value = false
+  }, 2000)
 }
 
-onBeforeUnmount(() => window.clearTimeout(timer))
+onBeforeUnmount(() => {
+  window.clearTimeout(resetTimer)
+})
 </script>
 
 <template>
-  <button class="copy-btn" type="button" :aria-label="label ?? t('install.copy')" @click="copy">
-    <IconGlyph :name="copied ? 'check' : 'copy'" :size="14" :stroke="2" />
-    <span>{{ copied ? t('install.copied') : (label ?? t('install.copy')) }}</span>
-  </button>
+  <Tooltip v-if="iconOnly" :content="currentLabel" mini>
+    <Button
+      class="copy-btn"
+      :class="{ 'copy-btn--copied': copied }"
+      :variant="variant"
+      :size="size"
+      :icon-only="true"
+      :aria-label="currentLabel"
+      @click.stop="copy"
+    >
+      <IconCheck v-if="copied" class="copy-btn__icon copy-btn__icon--ok" />
+      <IconCopy v-else class="copy-btn__icon" />
+    </Button>
+  </Tooltip>
+
+  <Button
+    v-else
+    class="copy-btn"
+    :class="{ 'copy-btn--copied': copied }"
+    :variant="variant"
+    :size="size"
+    :aria-label="currentLabel"
+    @click.stop="copy"
+  >
+    <IconCheck v-if="copied" class="copy-btn__icon copy-btn__icon--ok" />
+    <IconCopy v-else class="copy-btn__icon" />
+    <span class="copy-btn__label">{{ currentLabel }}</span>
+  </Button>
 </template>
 
 <style scoped>
 .copy-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  height: 30px;
-  padding-inline: 12px;
-  border-radius: var(--r-sm);
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--text-2);
-  background: oklch(0.3 0.05 265 / 0.5);
-  border: 1px solid var(--border);
-  transition:
-    color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out);
+  white-space: nowrap;
 }
 
-.copy-btn:hover {
-  color: var(--text-1);
-  border-color: var(--border-strong);
-  background: oklch(0.36 0.06 265 / 0.6);
+.copy-btn__icon {
+  font-size: 14px;
+  flex: none;
 }
 
-.copy-btn:active {
-  transform: scale(0.96);
+.copy-btn__icon--ok {
+  color: var(--site-emerald);
+}
+
+.copy-btn--copied {
+  border-color: color-mix(in srgb, var(--site-emerald) 44%, var(--site-border));
+}
+
+.copy-btn__label {
+  line-height: 1;
 }
 </style>

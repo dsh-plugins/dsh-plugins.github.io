@@ -1,33 +1,64 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="180x180" href="/favicon-180.png" />
     <link rel="apple-touch-icon" href="/favicon-180.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070a12" />
+    <meta name="theme-color" content="#06090f" />
 
-    <!-- Primary meta -->
-    <title>dsh-plugins — Plugins for DeepSeek Harness</title>
-    <meta name="description" content="dsh-plugins 是面向 DeepSeek Harness (DSH) 的开源插件组织：辅助模型路由、命令自动审核、代码审查侧边栏、运行时兼容层与动画状态伙伴，让模型能力按需接入、即插即用。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-    <!-- Open Graph -->
+    <title>dsh-plugins — DeepSeek Harness 开源插件生态</title>
+    <meta
+      name="description"
+      content="dsh-plugins 是面向 DeepSeek Harness (DSH) 的开源插件组织，提供兼容层、辅助模型路由、CLI 模型源、Monaco 编辑器与桌面启动器。"
+    />
+
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="dsh-plugins" />
-    <meta property="og:title" content="dsh-plugins — Plugins for DeepSeek Harness" />
-    <meta property="og:description" content="为 DeepSeek Harness 而生的开源插件集：模型路由、命令自动审核、代码审查、侧边栏与运行时兼容层。Plug into DeepSeek Harness." />
+    <meta property="og:title" content="dsh-plugins — DeepSeek Harness 开源插件生态" />
+    <meta
+      property="og:description"
+      content="面向 DeepSeek Harness 的模块化开源插件生态：兼容层、模型路由、代码编辑、自动审批与桌面启动器。Plug into DeepSeek Harness."
+    />
     <meta property="og:url" content="https://dsh-plug.in/" />
     <meta property="og:image" content="/og.png" />
     <meta property="og:locale" content="zh_CN" />
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="dsh-plugins — Plugins for DeepSeek Harness" />
-    <meta name="twitter:description" content="为 DeepSeek Harness 而生的开源插件集：模型路由、运行审核、代码审查、侧边栏与兼容层。Plug into DeepSeek Harness." />
+    <meta name="twitter:title" content="dsh-plugins — DeepSeek Harness 开源插件生态" />
+    <meta
+      name="twitter:description"
+      content="面向 DeepSeek Harness 的模块化开源插件生态。Plug into DeepSeek Harness."
+    />
     <meta name="twitter:image" content="/og.png" />
 
     <meta name="generator" content="Vite + Vue 3 + TypeScript" />
+    <script>
+      try {
+        var t = localStorage.getItem('dsh-plugins.theme')
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.dataset.theme = t
+          var m = document.querySelector('meta[name="theme-color"]')
+          if (m) m.setAttribute('content', t === 'light' ? '#f4f6fa' : '#06090f')
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="app"></div>
