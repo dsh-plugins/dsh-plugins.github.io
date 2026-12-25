@@ -11,7 +11,7 @@
         "en": "Agent plan mode entry",
         "zh": "Agent 计划模式入口"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-agent-plan-entry@1.3.0-dev.49967636300/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-agent-plan-entry@1.3.0-dev.51725925789/icon.svg",
       "description": {
         "en-us": "Adds the enter_plan_mode tool and reminds the agent to plan first for medium or complex tasks, delivering plan-mode guidance at the conversation tail so entering or leaving plan mode never rewrites the cached prompt prefix.",
         "zh-cn": "提供 enter_plan_mode 工具，并在中等或复杂任务上提醒 Agent 先规划；计划模式指引搬到对话尾部，进入或退出计划模式都不再重写已缓存的提示词前缀。",
@@ -24,13 +24,13 @@
       },
       "versions": [
         {
-          "version": "1.3.0-dev.49967636300",
-          "publishTimestamp": 1797478425,
+          "version": "1.3.0-dev.51725925789",
+          "publishTimestamp": 1798173980,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         },
         {
@@ -87,7 +87,7 @@
         "en": "Auxiliary models",
         "zh": "辅助模型"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-auxiliary@2.0.0-dev.50249754495/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-auxiliary@2.0.0-dev.51724266935/icon.svg",
       "description": {
         "en-us": "Auxiliary models for DeepSeek Harness",
         "zh-cn": "DeepSeek Harness 辅助模型插件",
@@ -100,13 +100,13 @@
       },
       "versions": [
         {
-          "version": "2.0.0-dev.50249754495",
-          "publishTimestamp": 1797579719,
+          "version": "2.0.0-dev.51724266935",
+          "publishTimestamp": 1798173066,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         },
         {
@@ -116,7 +116,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         }
       ]
@@ -198,7 +198,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         }
       ]
@@ -263,13 +263,13 @@
       },
       "versions": [
         {
-          "version": "0.3.0",
-          "publishTimestamp": 1797489480,
+          "version": "0.4.0",
+          "publishTimestamp": 1798173858,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         }
       ]
@@ -360,7 +360,7 @@
         "en": "Force read skill",
         "zh": "强制阅读 SKILL"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-force-read-skill@0.3.0-dev.49975039001/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-force-read-skill@0.3.0-dev.51725930034/icon.svg",
       "description": {
         "en-us": "Require the model to read an eligible skill before using other tools. Successful reads apply to the current session until context compaction.",
         "zh-cn": "要求模型先读取符合配置的 SKILL，再使用其他工具。已读状态在当前会话内持续至下一次成功的上下文压缩。",
@@ -373,13 +373,13 @@
       },
       "versions": [
         {
-          "version": "0.3.0-dev.49975039001",
-          "publishTimestamp": 1797481612,
+          "version": "0.3.0-dev.51725930034",
+          "publishTimestamp": 1798173984,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         },
         {
@@ -389,7 +389,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         }
       ]
@@ -400,7 +400,7 @@
         "en": "Git panel",
         "zh": "Git 面板"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-git-sidebar@0.1.0-dev.49967609542/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-git-sidebar@0.1.0-dev.51725567171/icon.svg",
       "description": {
         "en-us": "Adds a Git panel to the right Sidebar that manages the session worktree's repository: branch and upstream state, staging per file or per group, committing with a diff view, commit history lanes, branch switching, stash, fetch/pull/push, and per-hunk conflict resolution.",
         "zh-cn": "在右侧栏新增 Git 面板，直接管理会话工作目录所在的仓库：分支与上游状态、按文件或分组暂存、带差异视图的提交、提交历史泳道图、分支切换、储藏、fetch/pull/push，以及逐区冲突解决。",
@@ -413,13 +413,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.49967609542",
-          "publishTimestamp": 1797478196,
+          "version": "0.1.0-dev.51725567171",
+          "publishTimestamp": 1798173538,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         },
         {
@@ -498,13 +498,13 @@
       },
       "versions": [
         {
-          "version": "0.3.0",
-          "publishTimestamp": 1797489351,
+          "version": "0.4.0",
+          "publishTimestamp": 1798173829,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         }
       ]
@@ -534,13 +534,13 @@
           }
         },
         {
-          "version": "0.1.2-dev.50003860127",
-          "publishTimestamp": 1797493764,
+          "version": "0.1.2-dev.51725892903",
+          "publishTimestamp": 1798173671,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         },
         {
@@ -552,7 +552,7 @@
             "commit": "44d7d74603dc6519b0276f2b62690a53beec0d8c"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         }
       ]
@@ -603,7 +603,7 @@
         "en": "LLM enhancements",
         "zh": "模型增强"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-llm-enhancement@0.1.0-dev.50242421351/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-llm-enhancement@0.1.0-dev.51725932590/icon.svg",
       "description": {
         "en-us": "Adds GPT-6.2 Responses instruction-history compatibility, provider reasoning defaults, and per-model native tool routing controls.",
         "zh-cn": "提供 GPT-6.2 Responses 主会话指令历史兼容、提供方默认推理强度和模型卡片原生工具路由开关。",
@@ -622,17 +622,17 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         },
         {
-          "version": "0.1.0-dev.50242421351",
-          "publishTimestamp": 1797576425,
+          "version": "0.1.0-dev.51725932590",
+          "publishTimestamp": 1798173781,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         }
       ]
@@ -695,13 +695,13 @@
       },
       "versions": [
         {
-          "version": "0.4.0",
-          "publishTimestamp": 1797487331,
+          "version": "0.5.0",
+          "publishTimestamp": 1798173841,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         }
       ]
@@ -730,13 +730,13 @@
       },
       "versions": [
         {
-          "version": "0.3.0",
-          "publishTimestamp": 1797489328,
+          "version": "0.4.0",
+          "publishTimestamp": 1798173766,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         }
       ]
@@ -744,7 +744,7 @@
     {
       "name": "@dsh-plugin/dsh-minecraft-gametest",
       "title": "DSH Minecraft GameTest",
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-minecraft-gametest@0.1.0-dev.50003862543/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-minecraft-gametest@0.1.0-dev.51726693728/icon.svg",
       "description": {
         "en-us": "Minecraft Java MCP controls, test recording, and NeoForge replay for DeepSeek Harness.",
         "zh-cn": "连接 Minecraft Java 版、获取游戏截图并录制和重放 NeoForge 测试的 MCP 插件。",
@@ -767,13 +767,13 @@
           }
         },
         {
-          "version": "0.1.0-dev.50003862543",
-          "publishTimestamp": 1797494122,
+          "version": "0.1.0-dev.51726693728",
+          "publishTimestamp": 1798174323,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         }
       ]
@@ -973,7 +973,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         }
       ]
@@ -984,7 +984,7 @@
         "en": "CLI Providers (Codex / Claude Code / Antigravity)",
         "zh": "CLI 模型源 (Codex / Claude Code / Antigravity)"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-nexus@0.1.1-dev.50269143424/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-nexus@0.1.1-dev.51724535300/icon.svg",
       "description": {
         "en-us": "Register locally installed Codex, Claude Code, and Antigravity CLIs as native DSH LLM providers with live model/effort discovery and full Standard & PTC tool support.",
         "zh-cn": "将本地安装的 Codex、Claude Code 与 Antigravity CLI 接入 DSH 原生模型选择与推理体系，兼容标准模式、PTC 模式与全部 DSH 工具。",
@@ -997,13 +997,13 @@
       },
       "versions": [
         {
-          "version": "0.1.1-dev.50269143424",
-          "publishTimestamp": 1797587399,
+          "version": "0.1.1-dev.51724535300",
+          "publishTimestamp": 1798173092,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         },
         {
@@ -1082,13 +1082,13 @@
       },
       "versions": [
         {
-          "version": "0.4.0",
-          "publishTimestamp": 1797488507,
+          "version": "0.5.0",
+          "publishTimestamp": 1798173463,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         }
       ]
@@ -1456,7 +1456,7 @@
         "en": "Synapse bridge",
         "zh": "Synapse 桥接"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-synapse@0.2.0-dev.50027921626/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-synapse@0.2.0-dev.51725942657/icon.svg",
       "description": {
         "en-us": "QQ and Discord chat bridging, GitHub PR/Issue review, local hybrid memory and Skill management powered by persistent DSH sessions",
         "zh-cn": "基于 DSH 驻留会话的 QQ 与 Discord 聊天桥接、GitHub PR/Issue 审查、本地混合记忆及 Skill 管理",
@@ -1469,13 +1469,13 @@
       },
       "versions": [
         {
-          "version": "0.2.0-dev.50027921626",
-          "publishTimestamp": 1797502681,
+          "version": "0.2.0-dev.51725942657",
+          "publishTimestamp": 1798174084,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         },
         {
@@ -1485,7 +1485,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         }
       ]
@@ -1525,7 +1525,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         }
       ]
@@ -1554,13 +1554,13 @@
       },
       "versions": [
         {
-          "version": "0.3.0",
-          "publishTimestamp": 1797487273,
+          "version": "0.4.0",
+          "publishTimestamp": 1798173770,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         }
       ]
@@ -1640,7 +1640,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         }
       ]
@@ -1709,13 +1709,13 @@
       },
       "versions": [
         {
-          "version": "0.3.1",
-          "publishTimestamp": 1797487599,
+          "version": "0.4.0",
+          "publishTimestamp": 1798173044,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-alpha.1"
           }
         }
       ]
