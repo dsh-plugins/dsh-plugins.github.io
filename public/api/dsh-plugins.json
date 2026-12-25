@@ -744,7 +744,7 @@
     {
       "name": "@dsh-plugin/dsh-minecraft-gametest",
       "title": "DSH Minecraft GameTest",
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-minecraft-gametest@0.1.0-dev.51726693728/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-minecraft-gametest@0.1.0-dev.51775487135/icon.svg",
       "description": {
         "en-us": "Minecraft Java MCP controls, test recording, and NeoForge replay for DeepSeek Harness.",
         "zh-cn": "连接 Minecraft Java 版、获取游戏截图并录制和重放 NeoForge 测试的 MCP 插件。",
@@ -767,8 +767,8 @@
           }
         },
         {
-          "version": "0.1.0-dev.51726693728",
-          "publishTimestamp": 1798174323,
+          "version": "0.1.0-dev.51775487135",
+          "publishTimestamp": 1798197451,
           "source": {
             "type": "npm"
           },
