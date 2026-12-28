@@ -11,7 +11,7 @@
         "en": "Agent plan mode entry",
         "zh": "Agent 计划模式入口"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-agent-plan-entry@1.3.0-dev.51725925789/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-agent-plan-entry@1.3.0-dev.52235664573/icon.svg",
       "description": {
         "en-us": "Adds the enter_plan_mode tool and reminds the agent to plan first for medium or complex tasks, delivering plan-mode guidance at the conversation tail so entering or leaving plan mode never rewrites the cached prompt prefix.",
         "zh-cn": "提供 enter_plan_mode 工具，并在中等或复杂任务上提醒 Agent 先规划；计划模式指引搬到对话尾部，进入或退出计划模式都不再重写已缓存的提示词前缀。",
@@ -24,13 +24,13 @@
       },
       "versions": [
         {
-          "version": "1.3.0-dev.51725925789",
-          "publishTimestamp": 1798173980,
+          "version": "1.3.0-dev.52235664573",
+          "publishTimestamp": 1798437670,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
@@ -87,7 +87,7 @@
         "en": "Auxiliary models",
         "zh": "辅助模型"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-auxiliary@2.0.0-dev.51724266935/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-auxiliary@2.0.0-dev.52235259514/icon.svg",
       "description": {
         "en-us": "Auxiliary models for DeepSeek Harness",
         "zh-cn": "DeepSeek Harness 辅助模型插件",
@@ -100,13 +100,13 @@
       },
       "versions": [
         {
-          "version": "2.0.0-dev.51724266935",
-          "publishTimestamp": 1798173066,
+          "version": "2.0.0-dev.52235259514",
+          "publishTimestamp": 1798437587,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
@@ -116,7 +116,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         }
       ]
@@ -198,7 +198,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         }
       ]
@@ -262,6 +262,18 @@
         "url": "https://github.com/dsh-plugins/dsh-concierge-ui"
       },
       "versions": [
+        {
+          "version": "0.4.1",
+          "publishTimestamp": 1798437708,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/dsh-plugins/dsh-concierge-ui",
+            "commit": "5e6c83b58bcb12aaefb5635c8ade4e52a6964b55"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        },
         {
           "version": "0.4.0",
           "publishTimestamp": 1798173858,
@@ -360,7 +372,7 @@
         "en": "Force read skill",
         "zh": "强制阅读 SKILL"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-force-read-skill@0.3.0-dev.51725930034/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-force-read-skill@0.3.0-dev.52235661826/icon.svg",
       "description": {
         "en-us": "Require the model to read an eligible skill before using other tools. Successful reads apply to the current session until context compaction.",
         "zh-cn": "要求模型先读取符合配置的 SKILL，再使用其他工具。已读状态在当前会话内持续至下一次成功的上下文压缩。",
@@ -373,13 +385,13 @@
       },
       "versions": [
         {
-          "version": "0.3.0-dev.51725930034",
-          "publishTimestamp": 1798173984,
+          "version": "0.3.0-dev.52235661826",
+          "publishTimestamp": 1798437743,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
@@ -389,7 +401,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         }
       ]
@@ -498,6 +510,18 @@
       },
       "versions": [
         {
+          "version": "0.4.1",
+          "publishTimestamp": 1798437731,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/dsh-plugins/dsh-im-gateway",
+            "commit": "4ceca0aaea0e1809a6c5039ed2efe55b2dafc785"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        },
+        {
           "version": "0.4.0",
           "publishTimestamp": 1798173829,
           "source": {
@@ -534,13 +558,13 @@
           }
         },
         {
-          "version": "0.1.2-dev.51725892903",
-          "publishTimestamp": 1798173671,
+          "version": "0.1.2-dev.52235917920",
+          "publishTimestamp": 1798437763,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
@@ -552,7 +576,7 @@
             "commit": "44d7d74603dc6519b0276f2b62690a53beec0d8c"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         }
       ]
@@ -603,7 +627,7 @@
         "en": "LLM enhancements",
         "zh": "模型增强"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-llm-enhancement@0.1.0-dev.51725932590/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-llm-enhancement@0.1.0-dev.52235792073/icon.svg",
       "description": {
         "en-us": "Adds GPT-6.2 Responses instruction-history compatibility, provider reasoning defaults, and per-model native tool routing controls.",
         "zh-cn": "提供 GPT-6.2 Responses 主会话指令历史兼容、提供方默认推理强度和模型卡片原生工具路由开关。",
@@ -622,17 +646,17 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
-          "version": "0.1.0-dev.51725932590",
-          "publishTimestamp": 1798173781,
+          "version": "0.1.0-dev.52235792073",
+          "publishTimestamp": 1798437723,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         }
       ]
@@ -695,13 +719,13 @@
       },
       "versions": [
         {
-          "version": "0.5.0",
-          "publishTimestamp": 1798173841,
+          "version": "0.5.1",
+          "publishTimestamp": 1798437687,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         }
       ]
@@ -730,6 +754,18 @@
       },
       "versions": [
         {
+          "version": "0.4.1",
+          "publishTimestamp": 1798437753,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/dsh-plugins/dsh-mesh-node",
+            "commit": "473b5e7d426f7395a5ee09036f6eb584e976082a"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        },
+        {
           "version": "0.4.0",
           "publishTimestamp": 1798173766,
           "source": {
@@ -744,7 +780,7 @@
     {
       "name": "@dsh-plugin/dsh-minecraft-gametest",
       "title": "DSH Minecraft GameTest",
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-minecraft-gametest@0.1.0-dev.51775487135/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-minecraft-gametest@0.1.0-dev.52235198145/icon.svg",
       "description": {
         "en-us": "Minecraft Java MCP controls, test recording, and NeoForge replay for DeepSeek Harness.",
         "zh-cn": "连接 Minecraft Java 版、获取游戏截图并录制和重放 NeoForge 测试的 MCP 插件。",
@@ -767,13 +803,13 @@
           }
         },
         {
-          "version": "0.1.0-dev.51775487135",
-          "publishTimestamp": 1798197451,
+          "version": "0.1.0-dev.52235198145",
+          "publishTimestamp": 1798437741,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         }
       ]
@@ -973,7 +1009,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         }
       ]
@@ -1082,13 +1118,13 @@
       },
       "versions": [
         {
-          "version": "0.5.0",
-          "publishTimestamp": 1798173463,
+          "version": "0.5.1",
+          "publishTimestamp": 1798437632,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         }
       ]
@@ -1485,7 +1521,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         }
       ]
@@ -1525,7 +1561,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         }
       ]
@@ -1554,13 +1590,13 @@
       },
       "versions": [
         {
-          "version": "0.4.0",
-          "publishTimestamp": 1798173770,
+          "version": "0.4.1",
+          "publishTimestamp": 1798437829,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         }
       ]
@@ -1640,7 +1676,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         }
       ]
@@ -1709,13 +1745,13 @@
       },
       "versions": [
         {
-          "version": "0.4.0",
-          "publishTimestamp": 1798173044,
+          "version": "0.4.1",
+          "publishTimestamp": 1798437297,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         }
       ]
