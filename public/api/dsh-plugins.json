@@ -169,7 +169,7 @@
         "ru": "Провайдер Claude",
         "zh": "Claude 提供商"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-claude-provider@0.9.1-dev.51726311016/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-claude-provider@0.9.1-dev.52235668459/icon.svg",
       "description": {
         "en-us": "Adds a dedicated Claude provider type with an Anthropic Messages form, a per-model adaptive thinking switch, thinking budgets for budget-driven models, paginated Anthropic model discovery that fills recorded capacities for known Claude models, a per-route prompt-cache lifetime, and mixed 5-minute/1-hour cache lifetimes per request section.",
         "zh-cn": "新增专用的 Claude 提供商类型，提供 Anthropic Messages 表单、逐模型自适应思考开关、预算思考模型的思考 token 预算、分页的 Anthropic 模型探测并为已知 Claude 模型预填录制的容量参数，以及按路由设置的提示缓存时长与按请求分段混合的 5 分钟／1 小时缓存时长。",
@@ -182,13 +182,13 @@
       },
       "versions": [
         {
-          "version": "0.9.1-dev.51726311016",
-          "publishTimestamp": 1798175184,
+          "version": "0.9.1-dev.52235668459",
+          "publishTimestamp": 1798439466,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
@@ -280,7 +280,7 @@
         "en": "Context menu actions",
         "zh": "右键菜单增强"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-context-menu@0.1.0-dev.51725889238/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-context-menu@0.1.0-dev.52235914764/icon.svg",
       "description": {
         "en-us": "Adds Ask agent to the right-click menu over settled agent output; the selection enters the composer as a quote.",
         "zh-cn": "在已完成的 agent 输出上右键时新增「询问agent」，将选中文本以引用形式插入输入框。",
@@ -303,13 +303,13 @@
           }
         },
         {
-          "version": "0.1.0-dev.51725889238",
-          "publishTimestamp": 1798174815,
+          "version": "0.1.0-dev.52235914764",
+          "publishTimestamp": 1798438552,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         }
       ]
@@ -400,7 +400,7 @@
         "en": "Git panel",
         "zh": "Git 面板"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-git-sidebar@0.1.0-dev.51725567171/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-git-sidebar@0.1.0-dev.52235806597/icon.svg",
       "description": {
         "en-us": "Adds a Git panel to the right Sidebar that manages the session worktree's repository: branch and upstream state, staging per file or per group, committing with a diff view, commit history lanes, branch switching, stash, fetch/pull/push, and per-hunk conflict resolution.",
         "zh-cn": "在右侧栏新增 Git 面板，直接管理会话工作目录所在的仓库：分支与上游状态、按文件或分组暂存、带差异视图的提交、提交历史泳道图、分支切换、储藏、fetch/pull/push，以及逐区冲突解决。",
@@ -413,13 +413,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.51725567171",
-          "publishTimestamp": 1798173538,
+          "version": "0.1.0-dev.52235806597",
+          "publishTimestamp": 1798438882,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
@@ -440,7 +440,7 @@
         "en": "Gradle Tasks",
         "zh": "Gradle 任务"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-gradle-tasks@0.1.0-dev.49965788477/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-gradle-tasks@0.1.0-dev.52235887495/icon.svg",
       "description": {
         "en-us": "Browse every task of the current Gradle project in the DSH right Sidebar, grouped into folders by the group each task declares; double-click one to run it with the project wrapper and a chosen JDK, with the build output streamed back into the panel terminal.",
         "zh-cn": "在 DSH 右侧边栏浏览当前 Gradle 项目的全部任务，按声明的 group 分文件夹展示；双击任务即可用项目 wrapper 和选定的 JDK 运行，输出实时回传到面板终端。",
@@ -453,13 +453,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.49965788477",
-          "publishTimestamp": 1797477337,
+          "version": "0.1.0-dev.52235887495",
+          "publishTimestamp": 1798440135,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
@@ -563,7 +563,7 @@
         "en": "Inline shell (!)",
         "zh": "行内 Shell（!）"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-inline-shell@0.1.0-dev.51725972391/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-inline-shell@0.1.0-dev.52235891719/icon.svg",
       "description": {
         "en-us": "Run a shell command from the conversation: a prompt starting with ! executes locally and its command and output enter the same conversation.",
         "zh-cn": "行内 Shell（!）：在输入框发送以 ! 开头的消息，直接在当前对话工作区执行本地命令，并将命令及输出写入同一对话记录。",
@@ -586,13 +586,13 @@
           }
         },
         {
-          "version": "0.1.0-dev.51725972391",
-          "publishTimestamp": 1798175075,
+          "version": "0.1.0-dev.52235891719",
+          "publishTimestamp": 1798438292,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         }
       ]
@@ -643,7 +643,7 @@
         "en": "Reasoning Markdown Translation",
         "zh": "思考翻译格式增强"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-markdown-translation@0.1.0-dev.51724513971/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-markdown-translation@0.1.0-dev.52235795172/icon.svg",
       "description": {
         "en-us": "Preserve Markdown in streaming reasoning translations, with official translation and dsh-auxiliary model support.",
         "zh-cn": "保护思考翻译的 Markdown 格式，支持流式翻译，兼容官方翻译及 dsh-auxiliary 模型选择。",
@@ -656,13 +656,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.51724513971",
-          "publishTimestamp": 1798176172,
+          "version": "0.1.0-dev.52235795172",
+          "publishTimestamp": 1798440137,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
@@ -784,7 +784,7 @@
         "en": "Mode builder",
         "zh": "模式构建器"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-mode-builder@0.1.0-dev.51725975508/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-mode-builder@0.1.0-dev.52235895576/icon.svg",
       "description": {
         "en-us": "Derive custom Agent modes from Standard, Minimal, PTC, Creator, or any existing mode in the plugin settings page: pick the tools and SKILL a mode keeps, then choose the new mode when starting a session.",
         "zh-cn": "在插件配置页从标准、极简、PTC、创造或任意既有模式派生自定义 Agent 模式：勾选要保留的工具与 SKILL，新建会话时直接选用。",
@@ -797,13 +797,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.51725975508",
-          "publishTimestamp": 1798175575,
+          "version": "0.1.0-dev.52235895576",
+          "publishTimestamp": 1798440642,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
@@ -824,7 +824,7 @@
         "en": "Model Prompts",
         "zh": "模型专用提示词"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-model-prompt@0.1.0-dev.51725895718/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-model-prompt@0.1.0-dev.52235922403/icon.svg",
       "description": {
         "en-us": "Matches prompt files against the current model and injects their guidance into the system prompt, replacing the prompt head when the model changes.",
         "zh-cn": "按当前模型匹配提示词文件并向系统提示词注入专用指导，切换模型时替换头部而不是追加过期内容。",
@@ -837,13 +837,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.51725895718",
-          "publishTimestamp": 1798174508,
+          "version": "0.1.0-dev.52235922403",
+          "publishTimestamp": 1798439929,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
@@ -864,7 +864,7 @@
         "en": "Model Selector",
         "zh": "模型选择器"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-model-selector@0.1.0-dev.51725899568/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-model-selector@0.1.0-dev.52235926422/icon.svg",
       "description": {
         "en-us": "Four model picker layouts for the DeepSeek Harness composer, with searchable models, reasoning controls, and an animated Ultra mode for Agent Teams.",
         "zh-cn": "为 DeepSeek Harness 输入框提供四种模型选择器样式，支持搜索模型、选择推理强度和带动效的 Ultra 团队协作档位。",
@@ -877,13 +877,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.51725899568",
-          "publishTimestamp": 1798175164,
+          "version": "0.1.0-dev.52235926422",
+          "publishTimestamp": 1798439904,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
@@ -944,7 +944,7 @@
         "en": "Network settings",
         "zh": "网络设置"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-network-settings@2.0.0-dev.49991153731/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-network-settings@2.0.0-dev.52235900947/icon.svg",
       "description": {
         "en-us": "User-Agent rewriting, HTTP/CONNECT/SOCKS5 proxy, and request retries. The next channel adds configurable response idle timeouts for HTTP and pi-ai.",
         "zh-cn": "支持 User-Agent 改写、HTTP/CONNECT/SOCKS5 代理和请求重试。开发版新增可配置的 HTTP 与 pi-ai 响应空闲超时。",
@@ -957,13 +957,13 @@
       },
       "versions": [
         {
-          "version": "2.0.0-dev.49991153731",
-          "publishTimestamp": 1797488775,
+          "version": "2.0.0-dev.52235900947",
+          "publishTimestamp": 1798438651,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
@@ -984,7 +984,7 @@
         "en": "CLI Providers (Codex / Claude Code / Antigravity)",
         "zh": "CLI 模型源 (Codex / Claude Code / Antigravity)"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-nexus@0.1.1-dev.51724535300/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-nexus@0.1.1-dev.52235809561/icon.svg",
       "description": {
         "en-us": "Register locally installed Codex, Claude Code, and Antigravity CLIs as native DSH LLM providers with live model/effort discovery and full Standard & PTC tool support.",
         "zh-cn": "将本地安装的 Codex、Claude Code 与 Antigravity CLI 接入 DSH 原生模型选择与推理体系，兼容标准模式、PTC 模式与全部 DSH 工具。",
@@ -997,13 +997,13 @@
       },
       "versions": [
         {
-          "version": "0.1.1-dev.51724535300",
-          "publishTimestamp": 1798173092,
+          "version": "0.1.1-dev.52235809561",
+          "publishTimestamp": 1798438765,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
@@ -1024,7 +1024,7 @@
         "en": "npm Mirrors",
         "zh": "npm 镜像"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-npm-mirror@0.1.0-dev.51725573595/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-npm-mirror@0.1.0-dev.52235813626/icon.svg",
       "description": {
         "en-us": "Manage and prioritize npm registries from the DSH Add Plugin menu.",
         "zh-cn": "在 DSH 添加插件菜单中编辑 npm 仓库名称、URL 和尝试顺序。",
@@ -1037,13 +1037,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.51725573595",
-          "publishTimestamp": 1798174918,
+          "version": "0.1.0-dev.52235813626",
+          "publishTimestamp": 1798439555,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
@@ -1296,7 +1296,7 @@
         "en": "Disable Spellcheck",
         "zh": "禁用拼写检查"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-spellcheck-off@0.1.0-dev.51725912892/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-spellcheck-off@0.1.0-dev.52235942813/icon.svg",
       "description": {
         "en-us": "Turns off browser spellcheck for every text input in the DSH Web UI, removing the red squiggles shown while typing Chinese, code, and proper nouns.",
         "zh-cn": "关闭 DSH Web 界面所有文本输入框的浏览器原生拼写检查，消除输入中文、代码、专有名词时出现的红色波浪下划线。",
@@ -1309,13 +1309,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.51725912892",
-          "publishTimestamp": 1798174430,
+          "version": "0.1.0-dev.52235942813",
+          "publishTimestamp": 1798438641,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.4.0-alpha.1"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
@@ -1416,7 +1416,7 @@
         "en": "External subagent panel",
         "zh": "外部子智能体面板"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-subagent-panel@0.1.0-dev.49978331401/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-subagent-panel@0.1.0-dev.52235823290/icon.svg",
       "description": {
         "en-us": "Open Codex and Claude Code tasks from the native subagent list to view live tool calls and intermediate output in the sidebar, and continue their native sessions. Requires the corresponding official subagent provider.",
         "zh-cn": "从原生子智能体列表打开 Codex、Claude Code 任务，在侧栏查看实时工具调用与中间输出，并在原生会话中继续发送消息。需启用对应的官方子智能体插件。",
@@ -1429,13 +1429,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0-dev.49978331401",
-          "publishTimestamp": 1797483012,
+          "version": "0.1.0-dev.52235823290",
+          "publishTimestamp": 1798440106,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
@@ -1611,7 +1611,7 @@
         "en": "Web Search (Browser)",
         "zh": "网页搜索（浏览器）"
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-web-search@2.0.0-dev.49972880228/icon.svg",
+      "icon": "https://cdn.jsdelivr.net/npm/@dsh-plugin/dsh-web-search@2.0.0-dev.52235653485/icon.svg",
       "description": {
         "en-us": "Local browser tools browser_web_search and browser_web_fetch with validated search results, text or Markdown extraction, and optional persistent browser sessions.",
         "zh-cn": "通过本机浏览器提供 browser_web_search 和 browser_web_fetch，支持搜索结果校验、纯文本或 Markdown 提取，以及可选的持久化浏览器会话。",
@@ -1624,13 +1624,13 @@
       },
       "versions": [
         {
-          "version": "2.0.0-dev.49972880228",
-          "publishTimestamp": 1797480607,
+          "version": "2.0.0-dev.52235653485",
+          "publishTimestamp": 1798439585,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.3"
+            "dsh": "^0.4.0-rc.1"
           }
         },
         {
