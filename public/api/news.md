@@ -7,6 +7,15 @@
 > 
 > — 古镇天Gugle
 
+## 2026/12/29
+
+### DeepSeek Harness 0.4.0-rc.2 发布
+
+#### 问题修复
+
+- write、apply_patch 等工具新建文件操作改为使用 0644 权限代替原有造成读取限制的 0600 权限 @tianyicui
+- 修复已结束、手动停止的轮次在特定结果下可能不显示分叉按钮的问题 @liukx0205
+
 ## 2026/12/26
 
 ### DeepSeek Harness 0.4.0-alpha.2 发布
