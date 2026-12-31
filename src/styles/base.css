@@ -412,6 +412,18 @@ pre {
   background: var(--accent-soft);
 }
 
+/* ---------- dark-mode drawer active tab border ---------- */
+
+.dsh-ui[data-theme="dark"] .drawer-tabs .arco-tabs-tab.arco-tabs-tab-active {
+  border: 1px solid var(--site-border-strong);
+}
+
+/* ---------- light-mode Arco Switch track contrast ---------- */
+
+.dsh-ui[data-theme="light"] .arco-switch:not(.arco-switch-checked):not([disabled]) {
+  background-color: rgb(15 23 42 / 0.2);
+}
+
 /* ---------- dark-mode Arco Tag surface tuning ---------- */
 
 .dsh-ui[data-theme="dark"] .arco-tag:not(.arco-tag-custom-color) {

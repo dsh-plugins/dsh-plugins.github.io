@@ -52,6 +52,8 @@ html[data-theme="dark"],
   --surface-secondary-foreground: #f0f4fa;
   --surface-tertiary: #1a2438;
   --surface-tertiary-foreground: #f0f4fa;
+  --segment: #1a2438;
+  --segment-foreground: #f0f4fa;
   --overlay: #101827;
   --overlay-foreground: #f0f4fa;
   --overlay-shadow: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 24px 60px -20px rgb(0 0 0 / 0.85);

@@ -397,7 +397,7 @@ onBeforeUnmount(() => {
         </Button>
       </div>
 
-      <ScrollShadow class="palette__scroll" :max-height="'min(480px, calc(100vh - 220px))'">
+      <ScrollShadow class="palette__scroll" :max-height="'min(532px, calc(100vh - 220px))'">
         <div ref="listRef" class="palette__list" role="listbox">
           <template v-if="flatItems.length > 0">
             <section v-if="pageItems.length > 0" class="palette__group">
